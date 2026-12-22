@@ -41,6 +41,13 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && !detail.open && !search.open) menu(false);
   });
+  let previousY=0;
+  window.addEventListener('scroll',()=>{
+    const y=Math.max(0,scrollY);
+    if (Math.abs(y-previousY)<4 && y>5) return;
+    $('#mast').classList.toggle('tucked',y>100 && y>previousY && !document.body.classList.contains('menu'));
+    previousY=y;
+  },{passive:true});
   function ticker() {
     for (let i=0;i<2;i++) {
       const row = add($('.ticker'),'span');
@@ -162,6 +169,10 @@
       url.searchParams.delete('tag');
       for (const t of activeTags) url.searchParams.append('tag',t);
       history.replaceState(history.state,'',url);
+      for(const link of document.querySelectorAll('.views .large-link,.views .small-link')){
+        const target=new URL(link.href);target.searchParams.delete('tag');
+        activeTags.forEach(t=>target.searchParams.append('tag',t));link.href=target.href;
+      }
       refresh(focus);
       renderGrid(true);
     }
@@ -218,7 +229,11 @@
     const dots=add(page,'button','dots');
     dots.setAttribute('aria-label','Animate dots');
     for(let i=0;i<4;i++)add(dots,'i');
-    dots.onclick=()=>dots.classList.toggle('open');
+    dots.onclick=()=>{
+      dots.classList.add('moving');
+      dots.classList.toggle('open');
+    };
+    dots.ontransitionend=()=>dots.classList.remove('moving');
     if (mode==='large') {
       const by=add(page,'div','byline','A SERVICE BY  ');
       const atelier=add(by,'a','','¬ ATELIER LOMANN');
@@ -256,6 +271,9 @@
       if (!results.children.length) add(results,'p','','NO PROJECTS FOUND');
     };
     box.oninput=run;
+    box.onkeydown=e=>{
+      if (e.key==='Escape') { e.preventDefault();search.close() }
+    };
     $('form',search).onsubmit=e=>e.preventDefault();
     for(const a of document.querySelectorAll('a[href="#search"]')) a.onclick=e=>{
       e.preventDefault();
@@ -292,11 +310,17 @@
     } else if(photoFile(src)) {
       image(stage,src,p.title,false);
     } else if(src) {
-      const v=add(stage,'video');
+      const film=add(stage,'div','film');
+      const v=add(film,'video');
+      const sound=add(film,'button','sound');
+      sound.setAttribute('aria-label','Sound');
+      sound.setAttribute('aria-pressed','false');
+      sound.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M0 7h4l6-5v16l-6-5H0z"/><g stroke="currentColor" stroke-width="1.8" fill="none"><path class="off" d="M12 7l6 6m0-6l-6 6"/><path class="on" d="M12 6q4 4 0 8m3-11q7 7 0 14"/></g></svg>';
+      sound.onclick=()=>{v.muted=!v.muted;sound.setAttribute('aria-pressed',String(!v.muted))};
       v.autoplay=v.loop=v.muted=v.playsInline=true;
       v.onclick=()=>v.paused?v.play().catch(()=>{v.controls=true}):v.pause();
       v.onerror=()=>{
-        if(p.image){v.remove();image(stage,p.image,p.title,false)}
+        film.remove();if(p.image) image(stage,p.image,p.title,false);
         add(stage,'div','unavailable','Video unavailable');
       };
       v.src=src;
@@ -316,6 +340,7 @@
     url.searchParams.delete('project');history.replaceState(null,'',url);sync();
   }
   $('.back').onclick=back;
+  $('.detail-menu').onclick=e=>{back(e);menu(true)};
   detail.oncancel=back;
   document.addEventListener('keydown',e=>{
     if(detail.open && e.code==='Space' && e.target.tagName!=='VIDEO'){
@@ -323,11 +348,14 @@
     }
   });
   async function load() {
-    const draft=await window.DimensionalPreview?.load();
-    if(draft) return draft;
-    const seed=await fetch('content/site.json',{cache:'no-cache'});
-    if(!seed.ok)throw Error('Cannot read project list');
-    return seed.json();
+    const preview = document.documentElement.dataset.mode === 'preview';
+    if(preview) {
+      const draft=await window.DimensionalPreview?.load();
+      if(draft) return draft;
+    }
+    const res=await fetch(preview?'content/site.json':'content/index.php', {cache:'no-store'});
+    if(!res.ok) throw Error('Cannot read portfolio');
+    return res.json();
   }
   async function boot() {
     site=await load();
