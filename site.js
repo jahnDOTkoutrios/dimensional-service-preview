@@ -174,7 +174,7 @@
     if(touch.matches&&!selected&&!reduce.matches&&!navigator.connection?.saveData){
       let distance=Infinity;
       for(const link of autoClips){
-        if(!canPlay(link)||link.stoppedByUser||!link.closest('.portfolio.large, .portfolio.videos'))continue;
+        if(!canPlay(link)||link.stoppedByUser||!link.closest('.portfolio.large'))continue;
         const r=$('.visual',link).getBoundingClientRect();
         const d=Math.abs(r.top+r.height/2-innerHeight/2);
         if(r.width&&d<distance){next=link;distance=d}
@@ -292,7 +292,7 @@
     };
     link.onfocus=()=>{if(document.documentElement.classList.contains('using-keys'))start()};
     link.onblur=()=>{if(selected!==link&&!touch.matches)stop()};
-    if(film&&tile.closest('.portfolio'))autoObserver?.observe(tile);
+    if(film&&tile.closest('.portfolio:not(.videos)'))autoObserver?.observe(tile);
     watcher?.observe(tile);
   }
   function credits(el,items) {
@@ -430,8 +430,8 @@
     bar.setAttribute('role','group');
     bar.setAttribute('aria-label','Filter by service');
     const buttons = new Map();
-    // The original index leaves the toolbar clear. Keep filters available
-    // there on demand, and always show a selection carried in from a grid.
+    // Leave the index and film posters unobstructed until filtering is requested.
+    const compact=()=>mode==='index'||mode==='videos';
     let expanded=false;
     disclose.onclick=()=>{
       expanded=true;
@@ -455,17 +455,17 @@
     status.setAttribute('role','status');
     const reset=()=>{
       expanded=false;
-      if(activeTags.length)update([],mode==='index'?disclose:buttons.get(activeTags[0]));
+      if(activeTags.length)update([],compact()?disclose:buttons.get(activeTags[0]));
       else refreshFilters(disclose);
     };
     clear.onclick=reset;
     bar.onkeydown=e=>{
-      if(e.key==='Escape'&&(activeTags.length||mode==='index')){e.preventDefault();reset()}
+      if(e.key==='Escape'&&(activeTags.length||compact())){e.preventDefault();reset()}
     };
     refreshFilters=focus=>{
       const items=mode==='videos'?library.filter(p=>p.inVideos):works;
-      expanded=mode==='index'&&(expanded||activeTags.length>0);
-      bar.hidden=mode==='index'&&!expanded;
+      expanded=compact()&&(expanded||activeTags.length>0);
+      bar.hidden=compact()&&!expanded;
       disclose.hidden=!bar.hidden;
       disclose.setAttribute('aria-expanded',String(!bar.hidden));
       const wasHidden=clear.hidden;
@@ -896,8 +896,7 @@
     origin=link || [...document.querySelectorAll('.card')].find(el=>el.dataset.id===p.id);
     origin?.closest('.work')?.arrival?.finish();
     detail.getAnimations?.({subtree:true}).forEach(a=>a.cancel());
-    const floating=$('.index-photo');
-    if(floating)floating.hidden=true;
+    dismissIndex?.();
     $('video',stage)?.pause();
     stage.replaceChildren();
     detail.setAttribute('aria-label',p.title);
@@ -1066,7 +1065,6 @@
     history.scrollRestoration='manual';
     for(const event of ['scroll','resize','blur','ds:navigate'])
       window.addEventListener(event,()=>dismissIndex?.(),{passive:true});
-    detail.addEventListener('beforetoggle',()=>dismissIndex?.());
     document.addEventListener('click',e=>{
       if(e.defaultPrevented||!plainClick(e))return;
       const a=e.target.closest('a.logo,a[data-section],a.ds-cta');

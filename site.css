@@ -97,8 +97,9 @@ button,a{ -webkit-tap-highlight-color:transparent }
   .preview-toggle[data-playing=true]::after{
     width:calc(.38 * var(--disc));height:calc(.38 * var(--disc));clip-path:none
   }
-  .videos .preview-toggle{bottom:auto;top:0}
-  .small .preview-toggle{--hit:32px;--disc:20px}
+  /* A film poster has its own play mark. In the compact grid the whole
+     thumbnail opens the project, as in the original phone overview. */
+  :is(.videos,.small) .preview-toggle{display:none}
   .results .preview-toggle{--hit:38px;--disc:24px}
   .large .work:has(.preview-toggle) .credits{padding-right:53px;min-height:50px}
   .using-keys .preview-toggle:focus-visible{outline-offset:-4px}
@@ -213,6 +214,8 @@ dialog::backdrop{background:transparent}
   .small .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3.15vw}
   .small .toolbar{margin-top:5vw}
   .videos .toolbar{margin:5vw 0 0}
+  .videos .show-filters{position:absolute;top:calc(84px + 2vw);height:43px;right:calc(var(--pad) + 134px);gap:5px;font-size:min(13px,3vw)}
+  .videos .show-filters:after{width:11px;height:11px}
   .videos .grid{row-gap:6vw}
   .index{font-size:12px}.index-row{font-size:12px}.index-row>:last-child{display:none}
   .index-row span:not(.chip){align-self:center;line-height:1.2;padding-block:4px}
@@ -329,8 +332,8 @@ dialog::backdrop{background:transparent}
   .grid .card{scroll-margin-top:90px}
   .videos:has(.filters:not([hidden])) .toolbar{margin-bottom:6vw}
   .grid .visual{border-radius:min(15px,4vw)}
-  .small .grid .visual{border-radius:min(15px,2.4vw)}
-  .index-row{grid-template-columns:max(48px,15%) minmax(60px,28%) 1fr}
+  .small .grid .visual{border-radius:min(15px,4vw)}
+  .index-row{grid-template-columns:max(48px,13%) 34% 1fr}
   .large .credits{grid-template-columns:12ch minmax(0,1fr)}
   .dots{width:min(47vw,calc(90vw - 136px))}
 }
@@ -340,7 +343,7 @@ dialog::backdrop{background:transparent}
   .toolbar,.large .toolbar{margin-block:5vw 3vw}
   .filters{font-size:16px}
   .portfolio{padding-top:100px}
-  .views{top:100px}
+  .views,.videos .show-filters{top:100px}
   .large .credits,.credits{font-size:clamp(13px,1.9vw,16px);grid-template-columns:11ch minmax(0,1fr)}
 }
 @media(max-width:390px){
@@ -352,6 +355,7 @@ dialog::backdrop{background:transparent}
 }
 @media(max-width:340px){
   .views img{width:31px;height:31px}
+  .videos .show-filters{right:calc(var(--pad) + 122px)}
   .burger{width:43px;height:43px}
   #nav a{padding-block:11px}
 }
