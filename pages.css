@@ -25,7 +25,7 @@
 .ds-info :is(p,.ds-where,.ds-contact) {white-space: pre-line}
 .ds-info :is(img,video) {display: block; width: 100%; height: auto; border-radius: 15px}
 .ds-info :is(img,video)[hidden], .ds-info .ds-mobile {display: none}
-@media (min-width: 901px) {
+@media (width > 900px) {
   .ds-info .ds-mobile-title {
     position: absolute;
     width: 1px;
@@ -43,8 +43,8 @@
   padding: 2px 8px 3px;
   margin-right: 5px;
 }
-.ds-info a {text-underline-offset: 3px; transition: color .16s}
-.ds-info a:is(:hover,:focus-visible) {text-decoration: underline}
+.ds-info a {text-decoration:none; transition: color .16s}
+.ds-contact a:is(:hover,:focus-visible) {color: #666}
 .ds-info :is(button,a,video) {scroll-margin-block: 120px}
 
 /* About */
@@ -224,7 +224,7 @@
 .ds-digital li::marker {font-size: 16px}
 .ds-digital li + li {margin-top: 16px}
 
-@media (max-width: 1200px) and (min-width: 901px) {
+@media (max-width: 1200px) and (width > 900px) {
   .ds-people, .ds-details {font-size: clamp(12px,1.3vw,16px)}
   .ds-info {width: calc(11 * var(--column) - var(--gutter))}
   .ds-digital {width: calc(9 * var(--column) - var(--gutter))}
@@ -268,13 +268,12 @@
     padding: 0;
     border: 0;
     line-height: inherit;
-    text-decoration: underline;
-    text-underline-offset: .16em;
-    text-decoration-thickness: 1px;
+    text-decoration:none;
     color: inherit;
     background: transparent;
   }
-  .ds-term:not([aria-expanded="true"]) {text-decoration-color: #aaa}
+  .ds-term:not(.ds-plain){border:1px solid; padding-inline: .3em}
+  .ds-term:not(.ds-plain)[aria-expanded="true"]{background:black;color:white;border:1px solid black;padding-inline:.3em}
   .ds-info .ds-preview img {max-height: min(400px, 50svh - 48px); max-width: 78vw}
   .ds-digital .ds-headline {width: 11ch; font-size: 20px; margin: 0 auto 15vw}
   .ds-digital .ds-label {font-size: 20px}
