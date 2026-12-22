@@ -44,7 +44,6 @@
   margin-right: 5px;
 }
 .ds-info a {text-decoration:none; transition: color .16s}
-.ds-contact a:is(:hover,:focus-visible) {color: #666}
 .ds-info :is(button,a,video) {scroll-margin-block: 120px}
 
 /* About */
@@ -66,7 +65,6 @@
 .ds-bio {grid-row: 2; white-space: pre-wrap; overflow-wrap: anywhere}
 .ds-bio h3 {margin-bottom: 1.2em}
 .ds-bio div :is(a,span) {color: #b5b5b5}
-.ds-bio div a:is(:hover,:focus-visible) {color: var(--ink)}
 .ds-gallery {width: 100%}
 .ds-frame {
   position: relative;
@@ -121,12 +119,7 @@
   font-size: 16px;
   line-height: 1.2;
 }
-.ds-where {
-  position: relative;
-  padding-left: 4ch;
-}
-.ds-where::before {content: "→"; position: absolute; left: 0; transition: transform .22s}
-.ds-where:has(a:is(:hover,:focus-visible))::before {transform: translateX(1ch)}
+.ds-where > div::before {content: "→   "; white-space: pre}
 .ds-contact {grid-column: 2; overflow-wrap: anywhere}
 
 /* Services */
@@ -295,8 +288,7 @@
 }
 @media (max-width: 360px) {
   .ds-bio,.ds-details {font-size: 16px}
-  .ds-where {padding-left: 3ch}
 }
 @media (prefers-reduced-motion: reduce) {
-  .ds-where::before, .ds-pagination button {transform: none !important; transition: none}
+  .ds-pagination button {transform: none !important; transition: none}
 }
