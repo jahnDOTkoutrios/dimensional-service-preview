@@ -10,8 +10,11 @@
   const isGrid = view => view==='large'||view==='small';
   let mode = modeOf(params);
   const info = ['about', 'services', 'digital'].includes(params.get('page')) ? params.get('page') : null;
-  const section = info || 'projects';
-  const titles = {about:'ABOUT', services:'SERVICES', digital:'DIGITAL', large:'DIMENSIONAL SERVICE™', small:'DIMENSIONAL SERVICE™ Overview', videos:'VIDEOS', index:'INDEX'};
+  const section = info === 'digital' ? 'services' : info || 'projects';
+  const atelierURL = document.documentElement.dataset.mode === 'preview'
+    ? 'https://jahndotkoutrios.github.io/atelier-lomann-preview/' : 'https://atelier-lomann.ch/lomann/';
+  $('.mobile-atelier').href=atelierURL;
+  const titles = {about:'ABOUT', services:'SERVICES', digital:'DIGITAL', large:'DIMENSIONAL SERVICE™', small:'OVERVIEW', videos:'VIDEOS', index:'INDEX'};
   const baseTitle = () => info || mode !== 'large' ? 'DIMENSIONAL SERVICE™ · ' + titles[info || mode] : 'DIMENSIONAL SERVICE™';
   let site, works, library, activeTags = [], grid;
   const add = (parent, tag, cls, text) => {
@@ -297,8 +300,11 @@
   }
   function settle(elements,old,resize=false){
     if(reduce.matches)return;
-    const moves=[];
-    for(const el of elements){
+    // The captured positions include any unfinished transition. Measure the
+    // new layout only after removing all old transforms, even on a quick tap.
+    const targets=Array.from(elements),moves=[];
+    for(const el of targets)el.shift?.cancel();
+    for(const el of targets){
       const b=el.getBoundingClientRect(),a=old.get(el);
       if(!inFrame(b))continue;
       if(!a||!a.width||!b.width){
@@ -314,7 +320,6 @@
       }
     }
     for(const [el,frames,ms] of moves){
-      el.shift?.cancel();
       el.shift=animate(el,frames,ms);
     }
   }
@@ -397,8 +402,8 @@
       frame=requestAnimationFrame(()=>{
         frame=0;
         const w=preview.offsetWidth,h=preview.offsetHeight;
-        const left=Math.max(10,Math.min(x+14,innerWidth-w-10));
-        const top=Math.max(10,Math.min(y-h-12,innerHeight-h-10));
+        const left=Math.max(0,Math.min(x,innerWidth-w));
+        const top=Math.max(0,Math.min(y-h-12,innerHeight-h));
         preview.style.transform='translate3d('+left+'px,'+top+'px,0)';
       });
     };
@@ -428,7 +433,7 @@
         a.onpointerenter=e=>{
           if (e.pointerType==='touch'||!p.image) return;
           setPoster(preview,p.image,'index');
-          if(preview.hidden)animate(preview,[{opacity:0},{opacity:.92}],135);
+          if(preview.hidden)animate(preview,[{opacity:0},{opacity:1}],135);
           preview.hidden=false;track(e);
         };
         a.onpointermove=track;
@@ -464,7 +469,7 @@
     };
     const by=add(page,'div','byline','A SERVICE BY  ');
     const atelier=add(by,'a','','¬ ATELIER LOMANN');
-    atelier.href='https://atelier-lomann.ch/lomann';
+    atelier.href=atelierURL;
     atelier.target='_blank';atelier.rel='noopener';
     const toolbar=add(page,'div','toolbar');
     grid=add(page,'div','grid');
@@ -651,6 +656,7 @@
       v.autoplay=v.loop=v.muted=v.playsInline=true;
       v.onclick=()=>v.paused?v.play().catch(()=>{v.controls=true}):v.pause();
       v.onerror=()=>{
+        if(!stage.contains(film))return;
         film.remove();if(p.image) image(stage,p.image,p.title,false);
         add(stage,'div','unavailable','Video unavailable');
       };

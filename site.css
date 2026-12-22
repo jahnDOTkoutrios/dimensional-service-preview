@@ -32,11 +32,11 @@ button,a{ -webkit-tap-highlight-color:transparent }
 .dots.open i{left:var(--end)}
 .portfolio:not(.large) .byline{display:none}
 .byline{font-size:var(--head);line-height:1.2;text-align:center;margin:4vw 0 0}
-.toolbar{display:flex;align-items:center;justify-content:space-between;margin-top:calc(4.46vw + 39px);margin-bottom:30.5px;min-height:58px}
-.large .toolbar{margin-top:calc(7.46vw + 39px)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-top:calc(125px + 8vw - var(--mast-space));margin-bottom:30.5px;min-height:58px}
+.large .toolbar{margin-top:calc(125px + 11vw - var(--mast-space))}
 .views{margin-left:auto;display:flex;margin-right:-4px;align-self:flex-start}
 .views a{display:block;padding:4px;opacity:.3;transition:opacity .2s}
-.views a:hover,.views a[aria-current]{opacity:1}
+.views a[aria-current]{opacity:1}
 .views img{width:50px;height:50px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-right:10px;font-size:23px;letter-spacing:.02em}
 .filters button{display:block;border-radius:999px;padding:6px 16px 7px;border:1px solid;line-height:1.2;letter-spacing:inherit}
@@ -85,11 +85,11 @@ button,a{ -webkit-tap-highlight-color:transparent }
 .chip{font-size:16px;line-height:19.2px;display:inline-block;padding:2px 8px 3px;border-radius:8px;background:var(--ink);color:var(--paper);white-space:nowrap}
 .credits{display:grid;grid-template-columns:12ch minmax(0,1fr);font-size:16px;line-height:1.2;margin:0;overflow-wrap:anywhere}
 .credits dd{margin:0;color:var(--muted)}
-.videos .toolbar,.index .toolbar{margin-bottom:calc(5vw + 8px)}
+.videos .toolbar{margin-bottom:43px}
 .videos .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.92vw var(--gap)}
 .videos .visual{aspect-ratio:16/9}
 .video-caption{margin:20px 0 19px}
-.index .toolbar{margin-bottom:calc(5vw + 14px)}
+.index .toolbar{margin-bottom:47px}
 .index-row{display:grid;grid-template-columns:max(5%,60px) 20% 1fr 25%;line-height:23px;position:relative;align-items:center;min-height:26px;border:1px solid;border-radius:8px;padding-inline:10px;margin-bottom:-1px}
 .index-line{border-color:transparent}
 .index-line button{text-align:left;position:relative}
@@ -97,7 +97,7 @@ button,a{ -webkit-tap-highlight-color:transparent }
 .index-line button.ascending:after{transform:translateY(.12em) rotate(225deg)}
 .index-row span{min-width:0;overflow-wrap:anywhere;padding-right:8px}
 .index-row .chip{line-height:19px;justify-self:start}
-.index-photo{width:320px;max-width:37vw;aspect-ratio:4/5;object-fit:cover;position:fixed;top:0;left:0;z-index:7;opacity:.92;transition:transform .098s cubic-bezier(.22,.76,.23,1);border-radius:15px;pointer-events:none}
+.index-photo{width:320px;max-width:37vw;aspect-ratio:4/5;object-fit:cover;position:fixed;top:0;left:0;z-index:7;opacity:1;border-radius:15px;pointer-events:none}
 footer{border-top:1px solid;overflow:hidden;padding:4px 0 5px;line-height:1.2;font-size:50px;white-space:nowrap}
 .ticker,.ticker span{display:flex;width:max-content;align-items:center}
 .ticker span{gap:38px;padding-right:38px}
@@ -208,6 +208,7 @@ dialog::backdrop{background:transparent}
 .close:before,.close:after{transition:transform .25s var(--settle)}
 .sound{transition:opacity .15s,scale .24s var(--settle)}
 @media (hover:hover) and (pointer:fine) {
+  .views a:hover{opacity:1}
   @media (width > 900px){
     #nav a:hover{letter-spacing:min(3px,.27vw)}
     #nav a:not([aria-current]):hover{padding-inline:clamp(23px,calc(15vw - 125px),64px)}
@@ -285,7 +286,7 @@ dialog::backdrop{background:transparent}
   .large .credits{font-size:clamp(13px,1.085vw,16px);grid-template-columns:11ch minmax(0,1fr)}
 }
 @media(width > 900px){
-  .portfolio{padding-top:max(108px,40px + 6vw)}
+  .portfolio{--mast-space:max(108px,40px + 6vw);padding-top:var(--mast-space)}
 }
 @media(prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
