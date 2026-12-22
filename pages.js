@@ -100,12 +100,22 @@
       return dot;
     });
     const wrap = index => (index + slides.length) % slides.length;
-    let active = 0, start, width;
+    let active = 0, start, width, previous;
     const translate = shift => 'translate3d(' + (shift * 100) + '%,0,0)';
     function move(index, offset = 0, restore = false) {
       const old = photos[active], next = photos[wrap(index)];
       if (next === old) return;
-      const side = Math.sign(index - active);
+      let side = Math.sign(index - active);
+      // A quick reversal continues from the two visible frames, even across
+      // the last/first boundary, instead of snapping to an end position.
+      if (!offset && !restore && previous === next && !old.hidden && !next.hidden) {
+        const current = old.getBoundingClientRect(), neighbor = next.getBoundingClientRect();
+        if (current.width && current.x !== neighbor.x) {
+          side = Math.sign(neighbor.x - current.x);
+          offset = (current.x - frame.getBoundingClientRect().x) / current.width;
+        }
+      }
+      previous = restore ? next : old;
       if (!restore) active = wrap(index);
       dots.forEach((dot, n) => dot.setAttribute('aria-pressed', String(n === active)));
       for (const img of photos) {
@@ -118,7 +128,8 @@
         img.style.transform = translate(to);
         if (reduced.matches || !img.animate) { img.hidden = to !== 0; return; }
         const transition = img.animate([{transform: translate(from)}, {transform: translate(to)}], {
-          duration: restore ? 220 : 360, easing: 'cubic-bezier(.22,.72,.2,1)'
+          duration: restore ? 220 : 400 * (1 - Math.min(.6,Math.abs(offset))),
+          easing: offset ? 'cubic-bezier(.22,.72,.2,1)' : 'cubic-bezier(.4,0,.2,1)'
         });
         transition.onfinish = () => { img.hidden = img !== photos[active]; };
       }
@@ -184,7 +195,7 @@
     const img = add(layer, 'img');
     img.alt = '';
     img.decoding = 'async';
-    let active, timer, frame, x, y, w, h, pointer, above, before;
+    let active, timer, frame, x, w, h, pointer, term;
     function hide() {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
@@ -195,25 +206,21 @@
     }
     function position() {
       frame = 0;
-      const anchor = pointer ? null : active.getBoundingClientRect();
-      if (anchor) {
-        if (anchor.bottom < 0 || anchor.top > innerHeight) return hide();
-        above = anchor.bottom + h + 26 > innerHeight && anchor.top > innerHeight - anchor.bottom;
-      }
-      const left = anchor ? anchor.left + (anchor.width - w) / 2 :
-        before ? x - w - 14 : x + 14;
-      const top = above ? (anchor?.top ?? y) - 14 - h : (anchor?.bottom ?? y) + 14;
-      const clamp = (n, max) => Math.round(Math.max(12, Math.min(n, max - 12)));
+      const anchor = pointer ? term : active.getBoundingClientRect();
+      if (anchor.bottom < 0 || anchor.top > innerHeight) return hide();
+      const margin = pointer ? 0 : 12;
+      const left = pointer ? (x + w > innerWidth ? x - w : x) : anchor.left + (anchor.width - w) / 2;
+      const above = anchor.bottom + h + 2 * margin > innerHeight && anchor.top > innerHeight - anchor.bottom;
+      const top = above ? anchor.top - margin - h : anchor.bottom + margin;
+      const clamp = (n, max) => Math.round(Math.max(margin, Math.min(n, max - margin)));
       layer.style.transform = 'translate3d(' + clamp(left, innerWidth - w) + 'px,' + clamp(top, innerHeight - h) + 'px,0)';
     }
     function reveal() {
       if (!active || img.getAttribute('src') !== active.dataset.preview) return;
       w = img.offsetWidth;
       h = img.offsetHeight;
-      // Keep the same side throughout a hover, even when a long term crosses
-      // the point at which the preview would normally flip sides.
-      before = x + w + 26 > innerWidth;
-      above = y + h + 26 > innerHeight;
+      // Anchor to the term's edge. Only the horizontal position follows the cursor.
+      term = active.getBoundingClientRect();
       position();
       if (active) layer.classList.add('ds-show');
     }
@@ -224,7 +231,6 @@
       active = button;
       pointer = !!e;
       x = e?.clientX;
-      y = e?.clientY;
       button.setAttribute('aria-expanded', 'true');
       // Skip incidental crossings between two lines of text.
       timer = setTimeout(() => {
@@ -240,7 +246,6 @@
       button.onpointermove = e => {
         if (active !== button || !pointer || reduced.matches) return;
         x = e.clientX;
-        y = e.clientY;
         if (!frame && layer.classList.contains('ds-show')) frame = requestAnimationFrame(position);
       };
       button.onpointerleave = () => { if (active === button && pointer) hide(); };

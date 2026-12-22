@@ -8,7 +8,7 @@
   padding: 300px 0 5vw;
   font-family: Lomann, monospace;
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.3;
   color: var(--ink);
   text-transform: none;
@@ -61,7 +61,7 @@
   grid-template-rows: subgrid;
   min-width: 0;
 }
-.ds-person img {aspect-ratio: 1; object-fit: cover}
+.ds-person img {aspect-ratio: auto 1; object-fit: cover}
 .ds-bio {grid-row: 2; white-space: pre-wrap; overflow-wrap: anywhere}
 .ds-bio h3 {margin-bottom: 1.2em}
 .ds-bio div :is(a,span) {color: #b5b5b5}
@@ -138,7 +138,7 @@
   border-radius: 120px;
   cursor: pointer;
   text-align: inherit;
-  transition: background-color .14s, color .14s, border-color .14s;
+  transition: background-color .09s, color .09s, border-color .09s;
 }
 .ds-term.ds-plain {
   display: inline;
@@ -169,11 +169,10 @@
   max-height: min(400px, 50vh - 36px);
   object-fit: contain;
   opacity: 0;
-  transform: translateY(5px) scale(.98);
-  transition: opacity .12s, transform .22s cubic-bezier(.22,.72,.2,1);
+  transition: opacity .12s ease-out;
 }
 .ds-preview.ds-show {visibility: visible; transition-delay: 0s}
-.ds-preview.ds-show img {opacity: 1; transform: none}
+.ds-preview.ds-show img {opacity: 1}
 .ds-section.ds-linked {margin-top: 10vw; line-height: 1.2}
 .ds-linked .ds-cta {
   display: inline-block;
@@ -225,33 +224,40 @@
   .ds-details {width: calc(9 * var(--column) - var(--gutter))}
 }
 @media (max-width: 900px) {
+  body:has(.ds-about,.ds-services) #mast {height: 0}
+  body:has(.ds-about,.ds-services) .logo {display: none}
   .ds-info {
     --gutter: 4vw;
-    width: 92vw;
+    width: 90vw;
     font-size: 18px;
     line-height: 1.2;
     padding: 110px 0 15vw;
   }
+  .ds-about,.ds-services {padding-top: 20px}
   .ds-info .ds-desktop {display: none}
   .ds-info .ds-mobile {display: inline}
   .ds-info .ds-mobile-title {
     display: table;
-    margin: 0 auto 10vw;
+    margin: 0 0 20vw;
     line-height: 1.2;
     font-size: 26px;
     border: 1px solid currentColor;
     border-radius: 100px;
-    padding: 5px 15px 6px;
+    padding: 4px 15px 6px;
   }
   .ds-info .ds-chip {margin-right: 0}
-  .ds-about > .ds-label {margin-block: 15vw 7vw}
+  :is(.ds-about,.ds-services) .ds-label {text-align: left}
+  :is(.ds-about,.ds-services) .ds-label .ds-chip {display: inline-block}
+  .ds-about > .ds-label {margin-block: 10vw 5vw}
+  .ds-people + .ds-label {margin-top: 15vw}
   .ds-people {display: block; font-size: 18px}
   .ds-person {display: block}
   .ds-person + .ds-person {margin-top: 10vw}
   .ds-bio {margin-top: 5vw}
-  .ds-details {width: 100%; display: block; margin-top: 7vw; font-size: 18px}
+  .ds-bio h3 {margin-bottom: 0}
+  .ds-details {width: 100%; display: block; margin-top: 5vw; font-size: 18px}
   .ds-contact {margin-top: 5vw}
-  .ds-section + .ds-section {margin-top: 15vw}
+  .ds-section + .ds-section {margin-top: 20vw}
   .ds-section .ds-label {margin-bottom: 20px}
   .ds-term, .ds-term:not(.ds-plain)[aria-expanded="true"] {
     display: inline;
@@ -265,8 +271,7 @@
     color: inherit;
     background: transparent;
   }
-  .ds-term:not(.ds-plain){border:1px solid; padding-inline: .3em}
-  .ds-term:not(.ds-plain)[aria-expanded="true"]{background:black;color:white;border:1px solid black;padding-inline:.3em}
+  .ds-term[aria-expanded="true"] {text-decoration: underline; text-underline-offset: .15em}
   .ds-info .ds-preview img {max-height: min(400px, 50svh - 48px); max-width: 78vw}
   .ds-digital .ds-headline {width: 11ch; font-size: 20px; margin: 0 auto 15vw}
   .ds-digital .ds-label {font-size: 20px}
@@ -275,6 +280,12 @@
   .ds-digital .ds-section + .ds-section {margin-top: 15vw}
   .ds-strip.ds-pair {grid-template-columns: 1fr}
   .ds-digital ol {padding-left: 32px}
+}
+@media (width < 620px) {
+  .ds-gallery {width: 70%; margin-inline: auto}
+  .ds-frame {aspect-ratio: 1}
+  .ds-where > div::before {content: "→    "}
+  .ds-where a {display: block; margin-left: 5ch}
 }
 @media (min-width: 620px) and (max-width: 900px) {
   .ds-people {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw; font-size: clamp(12px,1.7vw,15px)}
