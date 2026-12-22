@@ -209,13 +209,10 @@ dialog::backdrop{background:transparent}
 .sound{transition:opacity .15s,scale .24s var(--settle)}
 @media (hover:hover) and (pointer:fine) {
   @media (width > 900px){
-    #nav a:hover{letter-spacing:min(3px,.2vw)}
-    #nav a:not([aria-current]):hover{padding-inline:clamp(23px,calc(10vw - 94px),64px)}
+    #nav a:hover{letter-spacing:min(3px,.27vw)}
+    #nav a:not([aria-current]):hover{padding-inline:clamp(23px,calc(15vw - 125px),64px)}
   }
   .filters button:hover{background:var(--ink);color:white;border-color:var(--ink)}
-  .filters button[aria-pressed=true]:hover{background:#363636}
-  .search-button:hover{rotate:-10deg}
-  .back:hover{translate:-.5vw 0}
   .close:hover:before{transform:rotate(135deg)}
   .close:hover:after{transform:rotate(45deg)}
 
