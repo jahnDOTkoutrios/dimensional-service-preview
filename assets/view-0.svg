@@ -1,0 +1,9 @@
+<svg class="svgicon" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 25 25" style="enable-background:new 0 0 25 25;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#1D1D1B;stroke-miterlimit:10;}
+</style>
+<path vector-effect="non-scaling-stroke" class="st0" d="M21.6,23.9H3.4c-1.2,0-2.2-1-2.2-2.2V3.4c0-1.2,1-2.2,2.2-2.2h18.3c1.2,0,2.2,1,2.2,2.2v18.3
+	C23.9,22.9,22.9,23.9,21.6,23.9z"></path>
+<line vector-effect="non-scaling-stroke" class="st0" x1="1.2" y1="12.5" x2="23.9" y2="12.5"></line>
+<line vector-effect="non-scaling-stroke" class="st0" x1="12.6" y1="23.9" x2="12.6" y2="1.2"></line>
+</svg>

@@ -1,0 +1,2926 @@
+{
+  "tags": [
+    "CUSTOM",
+    "SCENOGRAPHY",
+    "FUNDUS",
+    "STUDIO"
+  ],
+  "projects": [
+    {
+      "id": "ap",
+      "title": "AUDEMAR PIGUET",
+      "tags": [
+        "STUDIO"
+      ],
+      "image": "assets/posters/b3b3203b63d7b01b.jpg",
+      "animation": "assets/loops/a497bd555dd35fd6.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/ap_compressed.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "AUDEMAR PIGUET"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "23BIS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GUILLAUME MÉGROZ"
+        },
+        {
+          "label": "DOP",
+          "value": "DARYL HEFTI"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 0
+    },
+    {
+      "id": "brack",
+      "title": "BRACK",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/9b599ba9ed1ab6bb.jpg",
+      "animation": "assets/loops/ac90c0420837b26f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_Brack_weihnachten.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BRACK"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "SIMON NAGEL"
+        },
+        {
+          "label": "DOP",
+          "value": "SIMON DRESCHER"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 1
+    },
+    {
+      "id": "zweifel-2",
+      "title": "ZWEIFEL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/c580eab656e18598.jpg",
+      "animation": "assets/loops/8a3a0778671b8663.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_Zweifel_Klappe_30s_CHD_DC.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "ZWEIFEL"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CZAR"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JOHANNES SCHRÖDER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 11
+    },
+    {
+      "id": "coop-grill-2-2",
+      "title": "COOP GRILL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/e7ac19a4e5986aa9.jpg",
+      "animation": "assets/loops/ae0fb99d6574c433.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_youtube_uje39ppdg-w_1280x720_h264.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "COOP"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANDREAS BRUNS"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 10
+    },
+    {
+      "id": "zweifel",
+      "title": "ZWEIFEL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/f7a19023c377a449.jpg",
+      "animation": "assets/loops/2e1be2141c126a09.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_Zweifel_Klappe_30s_CHD_DC.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "ZWEIFEL"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CZAR"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JOHANNES SCHRÖDER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 9
+    },
+    {
+      "id": "swiss",
+      "title": "SWISS",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/fec8323bc4add529.jpg",
+      "animation": "assets/loops/894769372b11870a.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_travel_is_what_you_make_of_it_-_swiss_-dc-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SWISS"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GONZAGA MANSO"
+        },
+        {
+          "label": "DOP",
+          "value": "GONZAGA MANSO"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 8
+    },
+    {
+      "id": "suva",
+      "title": "SUVA",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/5840714990add60a.jpg",
+      "animation": "assets/loops/79a6b7b28dd2c63e.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_de_030s_SUVA_Praeventionskultur2024_Freizeit_TVC_R128_1920x1080_H264_AAC.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SUVA"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUTTER"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 7
+    },
+    {
+      "id": "set-bau-coop",
+      "title": "Set Bau Coop",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/cb10b59c3ba71db1.jpg",
+      "animation": "assets/loops/81afcf90e8d20bbc.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_Coop_promo_studio.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "COOP"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "BOYO FREDERIX"
+        },
+        {
+          "label": "DOP",
+          "value": "ALEXANDER HERZOG"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 6
+    },
+    {
+      "id": "naef",
+      "title": "NAEF",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/24590e8026d90280.jpg",
+      "animation": "assets/loops/92427b290409d35d.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/naef_eismaschine.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "NAEF"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "VISUAL PARK"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ALEX KLEINBERGER"
+        },
+        {
+          "label": "DOP",
+          "value": "MANUEL HÄFELE"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 5
+    },
+    {
+      "id": "mcdonald",
+      "title": "MCDONALD",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/1683e6b9f096bb9e.jpg",
+      "animation": "assets/loops/1c33846abb6c4274.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_fmh_-_directors_cut-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MCDONALD"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FLURIN GIGER"
+        },
+        {
+          "label": "DOP",
+          "value": "SILVAN GIGER"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 4
+    },
+    {
+      "id": "fmh",
+      "title": "FMH",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/5e33c2efac3e3fb7.jpg",
+      "animation": "assets/loops/e0bed21a0d73b03f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_fmh_-_directors_cut-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FMH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GONZAGA MANSO"
+        },
+        {
+          "label": "DOP",
+          "value": "GONZAGA MANSO"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 3
+    },
+    {
+      "id": "coop-grill-2",
+      "title": "COOP GRILL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/b905dcbce3e4769e.jpg",
+      "animation": "assets/loops/dcbec55d3efe11df.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2024/07/compressed_coop_grill_malaga.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "COOP"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANDREAS BRUNS"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2024",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 2
+    },
+    {
+      "id": "betterview",
+      "title": "betterview",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/62eb8ad7a41cf789.jpg",
+      "animation": "assets/loops/7fa20704d5b069c4.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/08/mach-schluss-mit-deiner-brille-1080-ytshorts.savetube.me_.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BETTERVIEW"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MITCH BEKK"
+        },
+        {
+          "label": "DOP",
+          "value": "SVEN PROBST"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/ffa5d92cf2f61357.jpg",
+      "indexOrder": 12,
+      "indexClient": "betterview",
+      "videoOrder": 2
+    },
+    {
+      "id": "employer-branding",
+      "title": "EMPLOYER BRANDING",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/438feb7507b16f40.jpg",
+      "animation": "assets/loops/201defe7f9728660.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/POST1_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "POST"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "ZEHNEINHALB"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TIM DÜRIG"
+        },
+        {
+          "label": "DOP",
+          "value": "DANIEL BLEUER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/08b2e7b3bdecb15c.jpg",
+      "indexOrder": 20,
+      "videoOrder": 1,
+      "videoRepeat": {
+        "order": 5,
+        "poster": "assets/posters/a4896878e8fde0b4.jpg"
+      }
+    },
+    {
+      "id": "good-night-good-day",
+      "title": "GOOD NIGHT GOOD DAY",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/ebc68dafcf82a1a9.jpg",
+      "animation": "assets/loops/828fafd9900716a9.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/HUSLER_NEST_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "HÜSLER NEST"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/a4a320c337915234.jpg",
+      "indexOrder": 19,
+      "videoOrder": 4
+    },
+    {
+      "id": "coop-grill",
+      "title": "COOP GRILL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/6718089decd22ee9.jpg",
+      "animation": "assets/loops/7c3ce0fd48f95f44.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Coop_Grill_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "COOP"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING FILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANDREAS BRUNS"
+        },
+        {
+          "label": "DOP",
+          "value": "SIMON DRESCHER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/9135baa330358819.jpg",
+      "indexOrder": 18,
+      "videoOrder": 7
+    },
+    {
+      "id": "migros-vista",
+      "title": "MIGROS VISTA",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/7b7f88ae5b3db030.jpg",
+      "animation": "assets/loops/3f8aeb526bd59ca0.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Migros_Vista_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MIGROS"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JANIC HALIOUA"
+        },
+        {
+          "label": "DOP",
+          "value": "JANIC HALIOUA"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/96d2236d398a4b00.jpg",
+      "indexOrder": 17,
+      "videoOrder": 9
+    },
+    {
+      "id": "lauf-mit-uns",
+      "title": "LAUF MIT UNS",
+      "tags": [
+        "SCENOGRAPHY",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/ea1e3fb2ee1cebee.jpg",
+      "animation": "assets/loops/9dad195513704a56.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Running_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "OCHSNERSPORT"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS BONFANTI"
+        },
+        {
+          "label": "DOP",
+          "value": "DARYL HEFTI"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/13fc3b73b737c2f4.jpg",
+      "indexOrder": 16,
+      "indexClient": "OCHSNER SPORT",
+      "videoOrder": 11
+    },
+    {
+      "id": "swisscom-bereit",
+      "title": "SWISSCOM BEREIT",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/98df761e5737cba5.jpg",
+      "animation": "assets/loops/f1ba00ad44ce1dd5.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Swisscom_Bereit_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SWISSCOM"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "EUGEN MERHER"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS SCHNEIDER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/1a8bf03b108e6594.jpg",
+      "indexOrder": 15,
+      "videoOrder": 12,
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "SWISSCOM"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS BONFANTI"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIO TOZZO"
+        }
+      ]
+    },
+    {
+      "id": "hip-hop-hof",
+      "title": "HIP-HOP HOF",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/22b21dae70cf2767.jpg",
+      "animation": "assets/loops/dc82c49112315f65.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/HipHop_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SWISSCOM"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "EUGEN MERHER"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS SCHNEIDER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/74e824f3e2adf60e.jpg",
+      "indexOrder": 14,
+      "videoOrder": 8
+    },
+    {
+      "id": "neue-welten",
+      "title": "NEUE WELTEN",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/93161452cbbc42fc.jpg",
+      "animation": "assets/loops/ae09b190358a9b4f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Neue_Welten_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SWISSCOM"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "EUGEN MERHER"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS SCHNEIDER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/6a2bbeeb58c6c431.jpg",
+      "indexOrder": 13,
+      "videoOrder": 10
+    },
+    {
+      "id": "bank-cler-8",
+      "title": "JEDES GELD IST EINE CHANCE",
+      "tags": [
+        "STUDIO",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/2615e91c171bc735.jpg",
+      "animation": "assets/loops/96b4617d4fd48fda.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Ab-1-Franken-furs-Alter-anlegen-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 43
+    },
+    {
+      "id": "employer-branding-2",
+      "title": "EMPLOYER BRANDING",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/f81e14161dc3acfe.jpg",
+      "animation": "assets/loops/154e7bace4d5ae02.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/POST2_full.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "POST"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "ZEHNEINHALB"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TIM DÜRIG"
+        },
+        {
+          "label": "DOP",
+          "value": "DANIEL BLEUER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/1ffc254adfa71c14.jpg",
+      "indexOrder": 21,
+      "videoOrder": 6
+    },
+    {
+      "id": "bank-cler-9-2",
+      "title": "BERATUNG",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/3c12afc82ea44bb4.jpg",
+      "animation": "assets/loops/df8de987247b70a4.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/01/Brack-Beratung-TV-Spot-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BRACK"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM SCHWEIZ"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "SIMON NAGEL"
+        },
+        {
+          "label": "DOP",
+          "value": "SIMON DRESCHER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/8b64b08048bd433a.jpg",
+      "indexOrder": 23,
+      "videoOrder": 37,
+      "videoYear": "2022"
+    },
+    {
+      "id": "scott",
+      "title": "PATRON",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/a5a09de0835c9781.jpg",
+      "animation": "assets/loops/4acdf08cac397899.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/scott_patron.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SCOTT"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/bc5d96fb5979da45.jpg",
+      "indexOrder": 57,
+      "videoOrder": 29
+    },
+    {
+      "id": "cfb-6-2",
+      "title": "OSP WINTERSPORT",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/e242c67980ddeea8.jpg",
+      "animation": "assets/loops/031adaa163334f01.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/12/OSP-Winterspot-2022-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "OCHSNER SPORT PRO"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANIMALS"
+        },
+        {
+          "label": "DOP",
+          "value": "DARYL HEFTI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 28,
+      "indexClient": "OCHSNER SPORT"
+    },
+    {
+      "id": "bank-cler-8-4",
+      "title": "JEDES GELD IST EINE CHANCE",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/ee03a1a9247d6ed8.jpg",
+      "animation": "assets/loops/7efc1ce10a4c17cd.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Ab-1-Franken-furs-Alter-anlegen-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 38
+    },
+    {
+      "id": "bank-cler-3",
+      "title": "GEMEINSAMES KONTO",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/73c0b12fcaa74f20.jpg",
+      "animation": "assets/loops/82bafe5991434d1c.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Bank-Cler_-Bereit-fur-das-gemeinsame-Konto-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 74
+    },
+    {
+      "id": "cfb-2",
+      "title": "UNTERNEHMENSFILM",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/ba064468534b613a.jpg",
+      "animation": "assets/loops/7e84422de0c2c70a.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Franke-Gruppe-Unternehmensfilm-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "PAULUS BRUEGMANN"
+        },
+        {
+          "label": "DOP",
+          "value": "NATASCHA VAVRINA"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/976a5306a06ba3a6.jpg",
+      "indexOrder": 52,
+      "videoOrder": 32
+    },
+    {
+      "id": "mobiliar-4",
+      "title": "ROBOLUPF",
+      "tags": [
+        "SCENOGRAPHY",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/f8eb708c7e5c3614.jpg",
+      "animation": "assets/loops/29185d79d702a9de.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Mobiliar-Liebe-Mobiliar-Spot-Robolupf-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MOBILIAR"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUETER"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/b3d39c02b2859830.jpg",
+      "indexOrder": 30,
+      "videoOrder": 23
+    },
+    {
+      "id": "jobs-2-2-2-2",
+      "title": "SALARY",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/4a6e34ef62fa2c7e.jpg",
+      "animation": "assets/loops/4835bf840a428845.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/220831_jobs_ch_SoMe_SALARY_9x16_D_17s_v04.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 34
+    },
+    {
+      "id": "bank-cler-10",
+      "title": "GEMEINSAMES KONTO",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/504f2535628ded9f.jpg",
+      "animation": "assets/loops/05b522c9d057eae1.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Bank-Cler_-Bereit-fur-das-gemeinsame-Konto-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 71
+    },
+    {
+      "id": "bank-cler-11-2",
+      "title": "PROBLEME MIT IHRER BODENHEIZUNG?",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/fafa725f0aa2be1e.jpg",
+      "animation": "assets/loops/515cc6b694c230ad.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/NAEF_LOCH.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "NAEF"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "VISUALPARK"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ALEX KLEINBERGER"
+        },
+        {
+          "label": "DOP",
+          "value": "MANUEL HÄFELE"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 63
+    },
+    {
+      "id": "frankly-2",
+      "title": "WIE SEHR KÜMMERST DU DICH UM DEINE SÄULE 3A?",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/319c304fc46572c9.jpg",
+      "animation": "assets/loops/96902dca0fbdb136.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/frankly-kannst-du-ganz-einfach-und-mit-wenig-Aufwand-vorsorgen.-Deine-Saule-3a-App.-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "ZKB"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING FILM AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JYRI PASANEN"
+        },
+        {
+          "label": "DOP",
+          "value": "STEPHAN FALLUCCHI"
+        }
+      ],
+      "year": "2021",
+      "inVideos": true,
+      "videoPoster": "assets/posters/3204400772b1cbb2.jpg",
+      "indexOrder": 62,
+      "videoOrder": 19
+    },
+    {
+      "id": "bank-cler-8-4-3",
+      "title": "JEDES GELD IST EINE CHANCE",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/e328c36aa9ac9cc8.jpg",
+      "animation": "assets/loops/6e8ef80e9e171719.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Ab-1-Franken-furs-Alter-anlegen-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/eb24f9791c511764.jpg",
+      "indexOrder": 33,
+      "videoOrder": 21
+    },
+    {
+      "id": "mobiliar-4-2",
+      "title": "ZEIT ZU TRÄUMEN",
+      "tags": [
+        "SCENOGRAPHY",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/1067a0fd95464af8.jpg",
+      "animation": "assets/loops/91ead0d7fada4708.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/01/Sammelpromotion7CZeitzutrC3A4umen7C2022.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "COOP"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUETER"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/fe97194d0ff7f30a.jpg",
+      "indexOrder": 25,
+      "videoOrder": 14
+    },
+    {
+      "id": "cfb-5",
+      "title": "APPENZELLER",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/8de8e3b9b751b849.jpg",
+      "animation": "assets/loops/d8662ca43463a29b.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/09/318713946_1148715652699250_5658410573550863725_n.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "APPENZELLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "EQAL"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ROMAN PERITZ"
+        },
+        {
+          "label": "DOP",
+          "value": "ROMAN PERITZ"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/3a296636cf40bfff.jpg",
+      "indexOrder": 26,
+      "videoOrder": 13
+    },
+    {
+      "id": "bank-cler-8-4-2",
+      "title": "SWISS BUT DIFFERENT",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/6e958b94b204dada.jpg",
+      "animation": "assets/loops/add2e4d10ec044ca.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/basel-Swiss-but-different.-This-is-Basel.-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BASEL TOURISMUS"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "COVER MEDIA"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANDRÈ GUADAGNO"
+        },
+        {
+          "label": "DOP",
+          "value": "TOM GIBBONS"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/ffe8413dfc7d3de9.jpg",
+      "indexOrder": 32,
+      "videoOrder": 30
+    },
+    {
+      "id": "local-search-2-2-3-2",
+      "title": "SAME PLATE DIFFERENT",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/c6db082f5c5191b3.jpg",
+      "animation": "assets/posters/e99d3f17385b18f7.jpg",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/202010820-6-1280x1600.jpg",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MIELE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "PRODUCTION POOL"
+        },
+        {
+          "label": "ARTD.",
+          "value": "ATELIER LOMANN"
+        },
+        {
+          "label": "PHOTO",
+          "value": "LUKAS WASSMANN"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 61
+    },
+    {
+      "id": "jobs-2-2-2",
+      "title": "FLEXWORK",
+      "tags": [
+        "STUDIO",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/8cc09be88fb50593.jpg",
+      "animation": "assets/loops/1e5428fe0939829f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/220831_jobs_ch_SoMe_FLEXWORK_9x16_D_17s_v04.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 40
+    },
+    {
+      "id": "bank-cler-9-2-2",
+      "title": "BEWERTUNG",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/8faebd7d9bd0e483.jpg",
+      "animation": "assets/loops/0912d74f4643e1dc.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/01/Brack-Bewertung-TV-Spot-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BRACK"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM SCHWEIZ"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "SIMON NAGEL"
+        },
+        {
+          "label": "DOP",
+          "value": "SIMON DRESCHER"
+        }
+      ],
+      "year": "2023",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 24
+    },
+    {
+      "id": "local-search-2-2-3",
+      "title": "SAME PLATE DIFFERENT",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/a1b19f38c5e74f65.jpg",
+      "animation": "assets/posters/d65d6a91b85ef85a.jpg",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Plakate-104-1920x2400.jpg",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MIELE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "PRODUCTION POOL"
+        },
+        {
+          "label": "ARTD.",
+          "value": "ATELIER LOMANN"
+        },
+        {
+          "label": "PHOTO",
+          "value": "LUKAS WASSMANN"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 65
+    },
+    {
+      "id": "bank-cler-11",
+      "title": "EISBAD STATT FUSSBAD?",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/9decb68b02532dd3.jpg",
+      "animation": "assets/loops/15c0dd7680bd3d90.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/NAEF_EISBAD.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "NAEF"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "VISUALPARK"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ALEX KLEINBERGER"
+        },
+        {
+          "label": "DOP",
+          "value": "MANUEL HÄFELE"
+        }
+      ],
+      "year": "2021",
+      "inVideos": true,
+      "videoPoster": "assets/posters/c16dfd1cb271dbfd.jpg",
+      "indexOrder": 66,
+      "videoOrder": 16,
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "NAEF"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "VISUAL PARK"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ALEX KLEINBERGER"
+        },
+        {
+          "label": "DOP",
+          "value": "MANUEL HÄFELE"
+        }
+      ]
+    },
+    {
+      "id": "mobiliar-3",
+      "title": "KÖNIG DER BODENSTÄNDIGKEIT",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/90824adb1edaf706.jpg",
+      "animation": "assets/loops/4fc5fd7a7a634164.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Mobiliar-Liebe-Mobiliar-Spot-Robolupf-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MOBILIAR"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUETER"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 39
+    },
+    {
+      "id": "bank-cler-4",
+      "title": "ZEIT, ÜBER GELD ZU REDEN",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/97cd522dc0d470a6.jpg",
+      "animation": "assets/loops/9a78fdfddd82436a.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Sie-will-nur-noch-malen-%E2%80%93-er-will-nicht-mehr-zahlen.-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JOAKIM REVEMAN"
+        },
+        {
+          "label": "DOP",
+          "value": "DIMA NEDRIA"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/1b2b09c577792cf8.jpg",
+      "indexOrder": 54,
+      "videoOrder": 36,
+      "videoTitle": "ZEIT ÜBER GELD ZU REDEN"
+    },
+    {
+      "id": "jobs-3",
+      "title": "HÖR AUF MIT MONTAGS-BLUES",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/961078dd7733ec2d.jpg",
+      "animation": "assets/loops/fa7dced49499e246.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/jobs.ch-Hor-auf-mit-Montags-Blues.-Love-what-you-do.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/4fec266230fd0639.jpg",
+      "indexOrder": 37,
+      "videoOrder": 27,
+      "videoTitle": "HÖR AUF MIT DEM MONTAGSBLUES"
+    },
+    {
+      "id": "cfb-3-2-3-2",
+      "title": "CERATANIUM",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/fce55bc913ac57e8.jpg",
+      "animation": "assets/loops/026ccbefedc50e04.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/211022_IWC_offline_ceratanium_v14.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/50b43d809f230c4f.jpg",
+      "indexOrder": 36,
+      "videoOrder": 3,
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "videoYear": "2023"
+    },
+    {
+      "id": "cfb-2-2-2",
+      "title": "UNTERNEHMENSFILM",
+      "tags": [
+        "CUSTOM",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/9f9686a2531abfe3.jpg",
+      "animation": "assets/loops/227f9423103dcd57.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Franke-Gruppe-Unternehmensfilm-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "PAULUS BRUEGMANN"
+        },
+        {
+          "label": "DOP",
+          "value": "NATASCHA VAVRINA"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 35
+    },
+    {
+      "id": "bank-cler-8-3",
+      "title": "JEDES GELD IST EINE CHANCE",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/8f690afced4d13b1.jpg",
+      "animation": "assets/loops/ed6ef1fc6777a609.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Ab-1-Franken-furs-Alter-anlegen-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 49
+    },
+    {
+      "id": "cfb-3-2-3",
+      "title": "THE TOP GUN STORY",
+      "tags": [
+        "CUSTOM",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/dd4c1ddbefb90c4a.jpg",
+      "animation": "assets/loops/cbef2bafc6ce129c.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/The-TOP-GUN-Story.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/cc38f4778205f802.jpg",
+      "indexOrder": 48,
+      "videoOrder": 31,
+      "videoTitle": "TOP GUN",
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ]
+    },
+    {
+      "id": "cfb-3-2-2",
+      "title": "THE COLORS OF IWC",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/070f22d35d8560fa.jpg",
+      "animation": "assets/loops/4922782d2d14f0ba.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/The-Colors-of-IWC-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 47
+    },
+    {
+      "id": "cfb-3-2",
+      "title": "THE TOP GUN STORY",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/243c938eb5c2296e.jpg",
+      "animation": "assets/loops/0109a6429c0011ff.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/The-TOP-GUN-Story.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 46
+    },
+    {
+      "id": "local-search-2-2-3-3",
+      "title": "SAME PLATE DIFFERENT",
+      "tags": [
+        "SCENOGRAPHY",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/130875fe20aa1b45.jpg",
+      "animation": "assets/posters/ad577252f093acb0.jpg",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Plakate-109-1920x2400.jpg",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MIELE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "PRODUCTION POOL"
+        },
+        {
+          "label": "ARTD.",
+          "value": "ATELIER LOMANN"
+        },
+        {
+          "label": "PHOTO",
+          "value": "LUKAS WASSMANN"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 64
+    },
+    {
+      "id": "cfb-3",
+      "title": "THE TOP GUN STORY",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/002992e0d863a9ff.jpg",
+      "animation": "assets/loops/b601fddb55ea6a48.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/The-TOP-GUN-Story.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "IWC"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 45
+    },
+    {
+      "id": "bank-cler-9",
+      "title": "UPGRADE DEIN BUSINESS",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/692644c34870502d.jpg",
+      "animation": "assets/loops/f94396e6a349e994.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/localsearch-MyCOMMERCE-Upgrade-dein-Business.-I.mp4",
+      "credits": [
+        {
+          "label": "SSSCCLIENT",
+          "value": "LOCALSEARCH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM SCHWEIZ"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "GREGOR BRÄDNLI"
+        }
+      ],
+      "year": "2020",
+      "inVideos": true,
+      "videoPoster": "assets/posters/31ec8e5293a2155f.jpg",
+      "indexOrder": 77,
+      "videoOrder": 28,
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "LOCALSEARCH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM SCHWEIZ"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "BRÄDNLI"
+        }
+      ]
+    },
+    {
+      "id": "bank-cler-8-2",
+      "title": "JEDES GELD IST EINE CHANCE",
+      "tags": [
+        "STUDIO",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/25ba4f1c95a7947c.jpg",
+      "animation": "assets/loops/2fa20a44473dc8f8.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cler_Ab-1-Franken-furs-Alter-anlegen-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 44
+    },
+    {
+      "id": "bank-cler-4-2",
+      "title": "QUICKLINE",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/1d7541fd62cf29db.jpg",
+      "animation": "assets/loops/358b02145fe45168.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Quickline-ist-jetzt-auch-in-der-Region-Zurich-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "QUICKLINE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKEN FILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JOAKIM REVEMAN"
+        },
+        {
+          "label": "DOP",
+          "value": "SIMON DRESCHER"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 70
+    },
+    {
+      "id": "cfb-2-2",
+      "title": "UNTERNEHMENSFILM",
+      "tags": [
+        "CUSTOM",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/9101385e067b024b.jpg",
+      "animation": "assets/loops/5e335824178d8fd8.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Franke-Gruppe-Unternehmensfilm-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "PAULUS BRUEGMANN"
+        },
+        {
+          "label": "DOP",
+          "value": "NATASCHA VAVRINA"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 42
+    },
+    {
+      "id": "mobiliar-2",
+      "title": "FUSSBALL",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/637a543fbc323554.jpg",
+      "animation": "assets/loops/1f8ad0f961688a1c.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/SUVA-%E2%80%94-Fussball-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SUVA"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUETER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2021",
+      "inVideos": true,
+      "videoPoster": "assets/posters/ee12a1d09d296e5e.jpg",
+      "indexOrder": 69,
+      "videoOrder": 15,
+      "videoTitle": "FUSSBAL"
+    },
+    {
+      "id": "bank-cler-6",
+      "title": "GEMEINSAMES KONTO",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/0282e0f930443465.jpg",
+      "animation": "assets/loops/103170212e59288f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Bank-Cler_-Bereit-fur-das-gemeinsame-Konto-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 68
+    },
+    {
+      "id": "cfb-6",
+      "title": "OSP WINTERSPORT",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/c92191bb87c59d8e.jpg",
+      "animation": "assets/loops/e6e882df40c7d407.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/12/OSP-Winterspot-2022-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "OCHSNER SPORT PRO"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANIMALS"
+        },
+        {
+          "label": "DOP",
+          "value": "DARYL HEFTI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/3901ed77287c34c7.jpg",
+      "indexOrder": 27,
+      "indexClient": "OCHSNER SPORT",
+      "videoOrder": 35,
+      "videoTitle": "WINTERSPORT"
+    },
+    {
+      "id": "franke-4",
+      "title": "WASSERHÄHNE SO INDIVIDUELL WIE IHRE BESITZER",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/77482c07b4319667.jpg",
+      "animation": "assets/loops/06732fc875ead96c.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/franke_square.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "TALLYHO!"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOM KOLLINSKI"
+        },
+        {
+          "label": "DOP",
+          "value": "PASCAL WALDER"
+        }
+      ],
+      "year": "2021",
+      "inVideos": true,
+      "videoPoster": "assets/posters/ea81635147df66e1.jpg",
+      "indexOrder": 67,
+      "videoOrder": 18
+    },
+    {
+      "id": "bank-cler-5",
+      "title": "#CHANGETHEGAME",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/df23b0b4f3ccc9ff.jpg",
+      "animation": "assets/loops/d1c3303b690cb1e3.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/creditsuisse_ChangetheGame-45s-DE-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "CREDIT SUISSE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "HILLTON"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "ANIMALS"
+        },
+        {
+          "label": "DOP",
+          "value": "ANNA SMORONOVA"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/0cbb2a13111fe884.jpg",
+      "indexOrder": 41,
+      "videoOrder": 22
+    },
+    {
+      "id": "local-search-2-2",
+      "title": "SAME SHIRT DIFFERENT",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/cd2cc2d693871fab.jpg",
+      "animation": "assets/posters/76af6234f1e28044.jpg",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/202010820-1-3-1920x2400.jpg",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MIELE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "PRODUCTION POOL"
+        },
+        {
+          "label": "ARTD.",
+          "value": "ATELIER LOMANN"
+        },
+        {
+          "label": "PHOTO",
+          "value": "LUKAS WASSMANN"
+        }
+      ],
+      "year": "2020",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 78
+    },
+    {
+      "id": "franke-2",
+      "title": "WASSERHÄHNE SO INDIVIDUELL WIE IHRE BESITZER",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/d9698bea90c5405e.jpg",
+      "animation": "assets/loops/66a7f1ded669ad59.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/franke_square.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "TALLYHO!"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOM KOLLINSKI"
+        },
+        {
+          "label": "DOP",
+          "value": "PASCAL WALDER"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 73
+    },
+    {
+      "id": "jobs-2-2",
+      "title": "POSITIVE DISTRACTION",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/a4943e4b8f75ad66.jpg",
+      "animation": "assets/loops/37de40db06d1f986.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/220831_jobs_ch_SoMe_POSITIVE-DISTRACTION_9x16_D_17s_v04_1-1.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 53
+    },
+    {
+      "id": "scott-4",
+      "title": "HR V BRAKE ASSIST",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/6866f04af2203033.jpg",
+      "animation": "assets/loops/4ba48237c722ca86.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/HONDA-HR-V-Brake-Assist-31s-DE-Farner-2022-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "HONDA"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 29
+    },
+    {
+      "id": "jobs-2",
+      "title": "FAIRNESS",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/a91b46c4a1254914.jpg",
+      "animation": "assets/loops/9ba7e17ed92cc2b9.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/220831_jobs_ch_SoMe_FAIRNESS_9x16_D_17s_v04B-ARBEITEN.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 51
+    },
+    {
+      "id": "bank-cler-2",
+      "title": "GEMEINSAMES KONTO",
+      "tags": [
+        "FUNDUS"
+      ],
+      "image": "assets/posters/2300597e8002c327.jpg",
+      "animation": "assets/loops/4e94e4df75c9fc59.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Bank-Cler_-Bereit-fur-das-gemeinsame-Konto-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 72
+    },
+    {
+      "id": "scott-2",
+      "title": "FASTER FOR LONGER",
+      "tags": [
+        "STUDIO",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/70cdd22846039fa4.jpg",
+      "animation": "assets/loops/374432e7738489dd.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/scott_runnnig.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "SCOTT"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/2845eb4399afcccc.jpg",
+      "indexOrder": 50,
+      "videoOrder": 25
+    },
+    {
+      "id": "mobiliar",
+      "title": "ROBOLUPF",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/9777668f920e09c8.jpg",
+      "animation": "assets/loops/9543706a5ed4c1be.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Mobiliar-Liebe-Mobiliar-Spot-Robolupf-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "MOBILIAR"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "STORIES AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOBIAS FUETER"
+        },
+        {
+          "label": "DOP",
+          "value": "TOBIAS DENGLER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 56
+    },
+    {
+      "id": "cfb-4",
+      "title": "HERITAGE BICOMPAX ANNUAL HOMETOWN",
+      "tags": [
+        "STUDIO",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/aaab372c29949e7a.jpg",
+      "animation": "assets/loops/7c79119049a5ec1f.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/CFBHeritage-BiCompax-Annual-Hometown-Editions-Carl-F.-Bucherer-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "CARL F. BUCHERER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/708f343568d7e42f.jpg",
+      "indexOrder": 31,
+      "videoOrder": 26,
+      "videoTitle": "HERITAGE BICOMPAX ANNUAL",
+      "videoCredits": [
+        {
+          "label": "CLIENT",
+          "value": "CFB"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ]
+    },
+    {
+      "id": "bkw2",
+      "title": "WAS TREIBT DICH AN?",
+      "tags": [
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/d45453c5fa65c7d2.jpg",
+      "animation": "assets/loops/dc7db58d3e821356.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/bkw-Unser-Antrieb_-E-Mobilitat-fur-alle-I-Was-treibt-dich-an-I-BKW-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BKW"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/1e10b83c8a47ac3f.jpg",
+      "indexOrder": 55,
+      "videoOrder": 33
+    },
+    {
+      "id": "local-search",
+      "title": "BRANDING KAMPAGNE",
+      "tags": [
+        "STUDIO",
+        "CUSTOM"
+      ],
+      "image": "assets/posters/1a8d028fc05f2b36.jpg",
+      "animation": "assets/loops/7d0739084b37cbfd.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/12/hq_local_auge.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "LOCALSEARCH"
+        },
+        {
+          "label": "AGENCY",
+          "value": "ZIMMERMANN COMM."
+        },
+        {
+          "label": "ARTD.",
+          "value": "ATELIER LOMANN"
+        },
+        {
+          "label": "PHOTO",
+          "value": "SERGE HÖLTSCHI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 58
+    },
+    {
+      "id": "franke",
+      "title": "WASSERHÄHNE SO INDIVIDUELL WIE IHRE BESITZER",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/c1420ea14ca55956.jpg",
+      "animation": "assets/loops/0668ba2a50aafc30.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/franke_square.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "FRANKE"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "TALLYHO!"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "TOM KOLLINSKI"
+        },
+        {
+          "label": "DOP",
+          "value": "PASCAL WALDER"
+        }
+      ],
+      "year": "2021",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 75
+    },
+    {
+      "id": "bkw",
+      "title": "WAS TREIBT DICH AN?",
+      "tags": [
+        "CUSTOM"
+      ],
+      "image": "assets/posters/2965077598140bd0.jpg",
+      "animation": "assets/loops/f50f55cf8a5dc245.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/bkw-Unser-Antrieb_-Sonne-einfangen-I-Was-treibt-dich-an-I-BKW-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BKW"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "POLARWIND"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "FABIAN WEBER"
+        },
+        {
+          "label": "DOP",
+          "value": "FABIAN WEBER"
+        }
+      ],
+      "year": "2022",
+      "inVideos": true,
+      "videoPoster": "assets/posters/c1b381ec53bb1c77.jpg",
+      "indexOrder": 59,
+      "videoOrder": 34
+    },
+    {
+      "id": "frankly",
+      "title": "WIE SEHR KÜMMERST DU DICH UM DEINE SÄULE 3A?",
+      "tags": [
+        "SCENOGRAPHY",
+        "FUNDUS"
+      ],
+      "image": "assets/posters/503548cc865770b0.jpg",
+      "animation": "assets/loops/401d0e54eee63961.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/SnapSave.io-Wie-sehr-kummerst-du-dich-um-deine-Saule-3a-Mit-frankly-hast-du-alles-im-Blick-%EF%BF%BD%EF%BF%BD-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "ZKB"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINING FILM AG"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "JYRI PASANEN"
+        },
+        {
+          "label": "DOP",
+          "value": "STEPHAN FALLUCCHI"
+        }
+      ],
+      "year": "2021",
+      "inVideos": true,
+      "videoPoster": "assets/posters/04b9a4a216efe4cf.jpg",
+      "indexOrder": 76,
+      "videoOrder": 20
+    },
+    {
+      "id": "cfb",
+      "title": "HERITAGE BICOMPAX ANNUAL",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/858099a4353c1e2d.jpg",
+      "animation": "assets/loops/6cc17bdfb2485c52.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/cfb_Heritage-BiCompax-Annual-Bucherer-BLUE-Limited-Edition-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "CFB"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "MARKENFILM"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "LUKAS WÄLLI"
+        },
+        {
+          "label": "DOP",
+          "value": "LUKAS WÄLLI"
+        }
+      ],
+      "year": "2022",
+      "inVideos": false,
+      "videoPoster": "",
+      "indexOrder": 60
+    },
+    {
+      "id": "jobs-2-2-2-2-2",
+      "title": "JOBHACKS",
+      "tags": [
+        "STUDIO",
+        "SCENOGRAPHY"
+      ],
+      "image": "assets/posters/4a6e34ef62fa2c7e.jpg",
+      "animation": "assets/loops/4835bf840a428845.mp4",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2023/07/Sequence-01_1.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "JOBS.CH"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "SHINIG FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "MARINA KLAUSER"
+        },
+        {
+          "label": "DOP",
+          "value": "FILIP ZUMBRUNN"
+        }
+      ],
+      "year": "2023",
+      "inVideos": true,
+      "videoPoster": "assets/posters/3e8d30aa6990539d.jpg",
+      "indexOrder": 22,
+      "videoOrder": 24,
+      "videoTitle": "JOBHACK",
+      "videoYear": "2022"
+    },
+    {
+      "id": "bank-cler",
+      "title": "BEREIT FÜR DAS GEMEINSAME KONTO",
+      "tags": [
+        "CUSTOM",
+        "STUDIO"
+      ],
+      "image": "assets/posters/f46661fc17bc2889.jpg",
+      "animation": "",
+      "video": "https://dimensional-service.ch/wp-content/uploads/2022/10/Bank-Cler_-Bereit-fur-das-gemeinsame-Konto-1080p.mp4",
+      "credits": [
+        {
+          "label": "CLIENT",
+          "value": "BANK CLER"
+        },
+        {
+          "label": "PRODUCTION",
+          "value": "CHOCOLATE FILMS"
+        },
+        {
+          "label": "DIRECTOR",
+          "value": "GREGOR BRÄNDLI"
+        },
+        {
+          "label": "DOP",
+          "value": "JONAS JAEGGY"
+        }
+      ],
+      "year": "2021",
+      "inGrid": false,
+      "inVideos": true,
+      "videoPoster": "assets/posters/f46661fc17bc2889.jpg",
+      "videoOrder": 17
+    }
+  ],
+  "pages": {
+    "about": [
+      {
+        "type": "intro",
+        "title": "ABOUT",
+        "text": "Durch unser Industriedesign-Studium und vorangehende, handwerkliche Ausbildungen, können wir Spezialanfertigungen erster Güte anbieten. Wir sind im Modellbau zuhause und verfügen über einen hauseigenen Werkzeugpark, welcher auch kurzfristige Anfragen zulässt. Wir visualisieren Set-Bauten oder Custom-Props gerne vorab mit 3D-Programmen für eine unmissverständliche Kommunikation. Durch unsere Zweittätigkeit im Design Bereich haben wir zudem einen Grafiker im Haus. Dies ermöglicht uns, filmische Inszenierungen mit professioneller grafischer Arbeit wie beispielsweise einem fiktiven Branding oder einer no-name Zeitung abzurunden."
+      },
+      {
+        "type": "team",
+        "title": "TEAM"
+      },
+      {
+        "type": "member",
+        "title": "JOEL TWEITMANN",
+        "text": "JOEL@ATELIER-LOMANN.CH\n+41 (0) 76 499 29 40",
+        "image": "assets/pages/Joel.png"
+      },
+      {
+        "type": "member",
+        "title": "RANDY LOOSER",
+        "text": "RANDY@ATELIER-LOMANN.CH\n+41 (0) 79 726 25 65",
+        "image": "assets/pages/Randy.png"
+      },
+      {
+        "type": "member",
+        "title": "JAHN KOUTRIOS",
+        "text": "JAHN@ATELIER-LOMANN.CH\n+41 (0) 78 906 27 57",
+        "image": "assets/pages/Jahn-2.png"
+      },
+      {
+        "type": "office",
+        "title": "OFFICE"
+      },
+      {
+        "type": "slide",
+        "title": "Atelier Lomann, Regensdorf, 1 / 3",
+        "image": "assets/pages/Familienfoto-67-2048x1433.jpg"
+      },
+      {
+        "type": "slide",
+        "title": "Atelier Lomann, Regensdorf, 2 / 3",
+        "image": "assets/pages/Familienfoto-68-2048x1433.jpg"
+      },
+      {
+        "type": "slide",
+        "title": "Atelier Lomann, Regensdorf, 3 / 3",
+        "image": "assets/pages/Familienfoto-66-2048x1434.jpg"
+      },
+      {
+        "type": "address",
+        "title": "ATELIER LOMANN",
+        "text": "Pumpwerkstrasse 41\n8105 Regensdorf CH-Schweiz",
+        "mobileText": "Althardstrasse 147\n8105 Regensdorf CH-Schweiz",
+        "map": "https://goo.gl/maps/oE6G7wbd2ptQ2KgDA"
+      },
+      {
+        "type": "contact",
+        "text": "+41 (0) 76 499 29 40\ninfo@atelier-lomann.ch\natelierlomann"
+      }
+    ],
+    "services": [
+      {
+        "title": "CUSTOM",
+        "text": "Durch unser Industriedesign-Studium und vorangehende, handwerkliche Ausbildungen, können wir Spezialanfertigungen erster Güte anbieten. Wir sind im Modellbau zuhause und verfügen über einen hauseigenen Werkzeugpark, welcher auch kurzfristige Anfragen zulässt. Wir visualisieren Set-Bauten oder Custom-Props gerne vorab mit 3D-Programmen für eine unmissverständliche Kommunikation. Durch unsere Zweittätigkeit im Design Bereich haben wir zudem einen Grafiker im Haus. Dies ermöglicht uns, filmische Inszenierungen mit professioneller grafischer Arbeit wie beispielsweise einem fiktiven Branding oder einer no-name Zeitung abzurunden.",
+        "previews": [
+          {
+            "term": "Spezialanfertigungen",
+            "image": "assets/pages/Plakate-9-1229x1536.jpg"
+          },
+          {
+            "term": "visualisieren",
+            "image": "assets/pages/Plakate-43-1229x1536.jpg"
+          },
+          {
+            "term": "Grafiker",
+            "image": "assets/pages/4-1280x2029.jpg"
+          },
+          {
+            "term": "fiktiven Branding",
+            "image": "assets/pages/Plakate-113-1229x1536.jpg"
+          }
+        ]
+      },
+      {
+        "title": "SCENOGRAPHY",
+        "text": "Wir lieben den holistischen Ansatz und mögen das Engagement auf allen Ebenen der Bildgestaltung. Wir übersetzen Regie-Visionen in Sets oder beteiligen uns bereits an der konzeptionellen Vorarbeit wenn dies gewünscht wird. Ob gross oder klein, komplex oder fein - wir sind mit dem gleichen Elan am Start. Versuchen unsere Sets stets mit liebevollen Details zu versehen, welche den Zuschauer zu einem zweiten Blick verleiten.",
+        "previews": [
+          {
+            "term": "Regie-Visionen",
+            "image": "assets/pages/Familienfoto-64-1229x1536.jpg"
+          }
+        ]
+      },
+      {
+        "title": "STUDIO",
+        "text": "Den ganz eigenen Herausforderung eines Studio-Drehs, stellen wir uns immer wieder gerne aufs Neue. Auf dieser lehren Spielwiese toben wir uns gerne aus, da hier die Ausstattung besonders schwer wiegt. Wir blicken auf Projekte mit grösseren Set-Bauten zurück und verfügen über ein gute Gespür für Szenografien im Macro-Bereich. Das Angebot in diesem Sektor ergänzt sich zudem mit unserer Expertise im Umgang mit Uhren und den dazugehörigen Eigenheiten.",
+        "previews": [
+          {
+            "term": "Studio-Drehs",
+            "image": "assets/pages/Plakate-108-1229x1536.jpg"
+          },
+          {
+            "term": "Macro-Bereich",
+            "image": "assets/pages/Plakate-99-1229x1536.jpg"
+          },
+          {
+            "term": "Uhren",
+            "image": "assets/pages/Plakate-59-1229x1536.jpg"
+          }
+        ]
+      },
+      {
+        "title": "FUNDUS",
+        "text": "Wir sind leidenschaftliche Sammler. Der beachtliche, fein säuberlich sortierte Fundus ist unser Zeuge. Getrieben durch eine Faszination für Objekte aller Art, mit dem gemeinsamen Nenner der visuellen Eigenständigkeit wir unsere Sammlung fortlaufend ausgebaut. Wir versuchen immer wieder frische, fotogene Objekte einzubringen, welche optisch noch nicht so verbraucht sind und filmische Umsetzungen in ihrer Eigenständigkeit unterstreichen. Die gehorteten Gegenstände sind bei uns griffbereit eingelagert und geben uns bei den kurzfristigeren Anfragen den vielleicht entscheidenden Vorsprung.",
+        "previews": [
+          {
+            "term": "Fundus",
+            "image": "assets/pages/service-3-1229x1536.jpg"
+          },
+          {
+            "term": "fotogene Objekte",
+            "image": "assets/pages/Braun-2019.jpg"
+          },
+          {
+            "term": "Eigenständigkeit",
+            "image": "assets/pages/Plakate-3-1229x1536.jpg",
+            "last": true,
+            "plain": true
+          }
+        ]
+      },
+      {
+        "type": "digital-link",
+        "title": "DIGITALE AUSSTATTUNG",
+        "text": "Zusätzlich zu herkömmlicher Ausstattung bieten wir nun «digitale Ausstattung» an (DE, EN, IT, FR etc.). Das bedeutet, wir entwickeln interaktive Prototypen von Benutzeroberflächen für verschiedene Geräte.\n\nIn enger Zusammenarbeit mit der Produktion gestalten wir Interfaces für Werbefilme. Dabei können wir strikten Designrichtlinien folgen oder eigene Vorschläge ausarbeiten. Dabei spielt es keine Rolle, ob die Interfaces statisch, animiert oder interaktiv sind."
+      }
+    ],
+    "digital": [
+      {
+        "type": "headline",
+        "title": "DIGITALE AUSSTATUNG"
+      },
+      {
+        "title": "FIX IT IN POST?",
+        "text": "Die Integration von Screens beim Erzählen von zeitgenössischen Geschichten birgt Herausforderungen in sich. Oftmals wird die Einstellung «Fix it in Post» vertreten. Schauspielerinnen bedienen somit Geräte, die keine echte Interaktivität bieten. Videos, Websites und Benutzeroberflächen werden nachträglich aufwändig auf\ndie Bildschirme platziert.",
+        "video": "assets/pages/bkw_schanze_trim.mp4"
+      },
+      {
+        "title": "WHY NOT IN PRE!",
+        "text": "Zusätzlich zu herkömmlicher Ausstattung bieten wir nun «digitale Ausstattung» an. (DE, EN, IT, FR etc.)\nDas bedeutet, wir entwickeln interaktive Prototypen von Benutzeroberflächen für Desktop und Mobile Geräte.\n\nIn enger Zusammenarbeit mit Produktionen gestalten wir Interfaces für Werbefilme. Dabei können wir strikten Designrichtlinien folgen oder eigene Vorschläge zu statischen, animierten oder interaktiven Interfaces ausarbeiten.",
+        "video": "assets/pages/3.mp4",
+        "ratio": "2028 / 1512"
+      },
+      {
+        "title": "DIMENSIONAL INTERACTION.",
+        "text": "Der grösste Vorteil unserer digitalen Ausstattung besteht darin, dass wir Schauspielern ermöglichen, Interfaces auf eine authentische Art und Weise zu bedienen. Close Ups von Reflexionen auf Brillengläsern sind nun ebenfalls ohne aufwändige Post Production möglich.",
+        "image": "assets/pages/Scene2-copy.jpg",
+        "video": "assets/pages/bwk_uberwachung_trim.mp4"
+      },
+      {
+        "type": "steps",
+        "title": "WORKFLOW",
+        "text": "Ausarbeitung der Handlung: Welcher Aspekt der digitalen Welt ist in der Geschichte relevant?\nKommunikation mit Moodboards: Was ist der Look der Screens?\nInteraktivität: Entwicklung von Benutzeroberflächen und Festlegung der bedienbaren Elementen.\nTest und Feedback: Schnelles Testen der Interfaces.\nDreharbeiten: Interfaces sind ready und wir bieten weiterhin Unterstützung am Set."
+      }
+    ]
+  }
+}

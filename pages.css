@@ -1,0 +1,245 @@
+/* The original editorial grid is thirteen columns across with a 1vw gutter.
+   About and Services span nine columns. Digital uses seven. */
+.ds-info {
+  --column: calc(97vw / 13);
+  --gutter: 1vw;
+  width: calc(9 * var(--column) - var(--gutter));
+  margin: 0 auto;
+  padding: 300px 0 5vw;
+  font-family: Lomann, monospace;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink);
+  text-transform: none;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+.ds-info :is(h1,h2,h3,p,ol) {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+}
+.ds-info :is(p,.ds-where,.ds-contact) {white-space: pre-line}
+.ds-info :is(img,video) {display: block; width: 100%; height: auto; border-radius: 15px}
+.ds-info :is(img,video)[hidden], .ds-info .ds-mobile, .ds-info .ds-mobile-title {display: none}
+.ds-info .ds-label {text-align: center; line-height: 1.2}
+.ds-info .ds-chip {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2px 8px 3px;
+  margin-right: 5px;
+}
+.ds-info a:hover {text-decoration: underline; text-underline-offset: 3px}
+
+/* About */
+.ds-about > .ds-label, .ds-about > .ds-section {margin: 10vw auto 4vw}
+.ds-people {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--gutter);
+  font-size: 16px;
+  line-height: 1.2;
+}
+.ds-person {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+.ds-person img {aspect-ratio: auto 1 / 1}
+.ds-bio {grid-row: 2; white-space: pre-wrap; overflow-wrap: anywhere}
+.ds-bio h3 {margin-bottom: 1.2em}
+.ds-bio div :is(a,span) {color: #b5b5b5}
+.ds-bio div a:hover {color: var(--ink)}
+.ds-gallery {width: 100%}
+.ds-frame {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  border-radius: 15px;
+  cursor: url(assets/pages/cursor_prev.svg) 6 6, w-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ds-frame.ds-next {cursor: url(assets/pages/cursor_next.svg) 6 6, e-resize}
+.ds-frame img {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  object-fit: cover;
+  height: 100%;
+  pointer-events: none;
+}
+.ds-pagination {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  line-height: 0;
+}
+.ds-pagination button {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  box-sizing: content-box;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 6px;
+  cursor: pointer;
+}
+.ds-pagination button[aria-pressed="true"] {background: var(--ink)}
+.ds-details {
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  width: calc(7 * var(--column) - var(--gutter));
+  gap: var(--gutter);
+  margin: 2vw auto 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.ds-where {
+  position: relative;
+  padding-left: 4ch;
+}
+.ds-where::before {content: "→"; position: absolute; left: 0}
+.ds-contact {grid-column: 2; overflow-wrap: anywhere}
+
+/* Services */
+.ds-services {padding-top: 299.2px; padding-bottom: 13vw}
+.ds-section + .ds-section {margin-top: 5vw}
+.ds-section .ds-label {margin-bottom: 59.2px}
+.ds-section p + p {margin-top: 20px}
+.ds-term {
+  display: inline-block;
+  padding: 0 12px 2px;
+  margin: -2px 0;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.2;
+  border: 1px solid currentColor;
+  border-radius: 120px;
+  cursor: text;
+}
+.ds-term.ds-plain {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  line-height: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.ds-term:not(.ds-plain):is(:hover,:focus-visible) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.ds-info img.ds-hover {
+  position: fixed;
+  z-index: 9;
+  pointer-events: none;
+  height: min(400px, 95vh);
+  width: auto;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.ds-term:is(:hover,:focus-visible) img.ds-hover {opacity: 1}
+.ds-section.ds-linked {margin-top: 10vw; line-height: 1.2}
+.ds-linked .ds-cta {
+  display: inline-block;
+  font-size: 16px;
+  padding: 5px 15px;
+  margin-top: 20px;
+  border-radius: 8px;
+  color: white;
+  background: #0a0a0a;
+  border: 1px solid black;
+}
+.ds-linked .ds-cta:hover {background: white; color: black; text-decoration: none}
+
+/* Digitale Ausstattung */
+.ds-digital {
+  width: calc(7 * var(--column) - var(--gutter));
+  padding: 260px 0 13vw;
+  line-height: 1.2;
+}
+.ds-digital .ds-headline {
+  font-size: min(80px, 5.7vw);
+  width: calc(9 * var(--column) - var(--gutter));
+  margin: 0 calc(-1 * var(--column)) calc(5vw + 39.2px);
+  text-align: center;
+}
+.ds-digital .ds-section + .ds-section {margin-top: 10vw}
+.ds-digital .ds-label + p {padding-top: 19.2px}
+.ds-digital p + p {padding-top: 1.2em}
+.ds-strip {
+  margin-top: 5vw;
+  display: grid;
+  gap: var(--gutter);
+  align-items: end;
+}
+.ds-strip.ds-pair {grid-template-columns: calc(3 * var(--column) - var(--gutter)) minmax(0, 1fr)}
+.ds-digital ol {list-style: decimal; padding-left: 40px; padding-bottom: 16px}
+.ds-digital li::marker {font-size: 16px}
+.ds-digital li + li {margin-top: 16px}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .ds-people, .ds-details {font-size: clamp(12px,1.3vw,16px)}
+  .ds-info {width: calc(11 * var(--column) - var(--gutter))}
+  .ds-digital {width: calc(9 * var(--column) - var(--gutter))}
+  .ds-digital .ds-headline {width: 100%; margin-inline: 0}
+  .ds-details {width: calc(9 * var(--column) - var(--gutter))}
+}
+@media (max-width: 900px) {
+  .ds-info {
+    --gutter: 4vw;
+    width: 92vw;
+    font-size: 18px;
+    line-height: 1.2;
+    padding: 110px 0 15vw;
+  }
+  .ds-info .ds-desktop {display: none}
+  .ds-info .ds-mobile {display: inline}
+  .ds-info .ds-mobile-title {
+    display: table;
+    margin: 0 auto 10vw;
+    line-height: 1.2;
+    font-size: 26px;
+    border: 1px solid currentColor;
+    border-radius: 100px;
+    padding: 5px 15px 6px;
+  }
+  .ds-info .ds-chip {margin-right: 0}
+  .ds-about > .ds-label {margin-block: 15vw 7vw}
+  .ds-people {display: block; font-size: 18px}
+  .ds-person {display: block}
+  .ds-person + .ds-person {margin-top: 10vw}
+  .ds-bio {margin-top: 5vw}
+  .ds-details {width: 100%; display: block; margin-top: 7vw; font-size: 18px}
+  .ds-contact {margin-top: 5vw}
+  .ds-section + .ds-section {margin-top: 15vw}
+  .ds-section .ds-label {margin-bottom: 20px}
+  .ds-term, .ds-term:not(.ds-plain):is(:hover,:focus-visible) {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+  }
+  .ds-info img.ds-hover {display: none}
+  .ds-digital .ds-headline {width: 11ch; font-size: 20px; margin: 0 auto 15vw}
+  .ds-digital .ds-label {font-size: 20px}
+  .ds-digital .ds-label:has(+ ol) {font-size: 24px}
+  .ds-digital .ds-label + p {padding-top: 0}
+  .ds-digital .ds-section + .ds-section {margin-top: 15vw}
+  .ds-strip.ds-pair {grid-template-columns: 1fr}
+  .ds-digital ol {padding-left: 32px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-info img.ds-hover {transition: none}
+}
