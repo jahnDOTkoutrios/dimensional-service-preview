@@ -34,8 +34,9 @@ button,a{ -webkit-tap-highlight-color:transparent }
   }
   #nav a[data-section=about]{--letters:5}
   #nav a::after{content:'';position:absolute;inset:0 calc(var(--menu-gap) / -2)}
+  #nav a:hover{z-index:1}
   #nav a span{
-    flex:none;pointer-events:none;padding:9px var(--menu-pad) 12px;
+    flex:none;padding:9px var(--menu-pad) 12px;
     border:1px solid;border-block-color:transparent;border-radius:999px;
     letter-spacing:0;translate:0 0;
     transition:letter-spacing .3s ease,padding-inline .3s ease,translate .3s ease,border-color .2s ease
@@ -117,7 +118,7 @@ button,a{ -webkit-tap-highlight-color:transparent }
 .index-line button{text-align:left;position:relative}
 .index-line button.active:after{content:"";display:inline-block;width:.55em;height:.55em;transform:translateY(-.18em) rotate(45deg);border:solid;border-width:0 1px 1px 0;margin-left:.45em}
 .index-line button.ascending:after{transform:translateY(.12em) rotate(225deg)}
-.index-row span{min-width:0;overflow-wrap:anywhere;padding-right:10px}
+.index-row span{min-width:0;text-transform:uppercase;overflow-wrap:anywhere;padding-right:10px}
 .index-row .chip{line-height:19px;justify-self:start;max-width:100%;white-space:normal;padding-right:8px}
 .index-photo{width:320px;max-width:37vw;aspect-ratio:4/5;object-fit:cover;position:fixed;top:0;left:0;z-index:7;opacity:1;border-radius:15px;pointer-events:none}
 footer{border-top:1px solid;overflow:hidden;padding:4px 0 5px;line-height:1.2;font-size:50px;white-space:nowrap}
@@ -307,8 +308,8 @@ dialog::backdrop{background:transparent}
   .logo{font-size:min(42px,11vw)}
   .filters{gap:min(1.65vw,8px)}
   .filters button:not(.close){padding-inline:min(1.8vw,8px);position:relative}
-  .filters button:not(.close)::after{content:"";position:absolute;inset:-7px -2px}
-  .filters .close{width:min(7.4vw,29px);height:min(7.4vw,29px)}
+  .filters button:not(.close)::after{content:"";position:absolute;inset:-8px -2px}
+  .filters .close{width:clamp(26px,7.4vw,29px);height:clamp(26px,7.4vw,29px)}
   .filters button:after,.views a:after{touch-action:manipulation}
   .grid .card{scroll-margin-top:90px}
   .videos:has(.filters:not([hidden])) .toolbar{margin-bottom:6vw}

@@ -383,10 +383,10 @@
   const matchesTags=p=>matchesServices(p,activeTags);
   const toggled=(tags,tag)=>tags.includes(tag)?tags.filter(t=>t!==tag):[...tags,tag];
   const cards=new Map();
-  let refreshFilters;
+  let refreshFilters,refreshIndex,filmEntries;
   function renderGrid(old) {
     $('.no-films',grid)?.remove();
-    const wanted=works.filter(matchesTags);
+    const wanted=(mode==='videos'?filmEntries:works).filter(matchesTags);
     const keep=new Set(wanted);
     for(const [p,el] of cards){
       if(!keep.has(p)){forget(el);el.parentElement.remove();cards.delete(p)}
@@ -399,6 +399,7 @@
         if(before!==el.parentElement)grid.insertBefore(el.parentElement,before);
       }else{
         updateHref(el);
+        if(mode==='videos')return;
         const large=!!$('.credits',el);
         if(large!==(mode==='large')){
           if(large)el.querySelectorAll('.credits,.chips').forEach(c=>c.remove());
@@ -409,7 +410,7 @@
     });
     // Move the poster, labels and credits as one. Unchanged cards stay still.
     if(old)settle(grid.children,old);
-    if(!wanted.length)add(grid,'p','no-films','NO PROJECTS WITH THESE TAGS');
+    if(!wanted.length)add(grid,'p','no-films',mode==='videos'?'NO VIDEOS WITH THESE TAGS':'NO PROJECTS WITH THESE TAGS');
   }
   function filters(toolbar) {
     const bar=add(toolbar,'div','filters');
@@ -490,9 +491,17 @@
         const d=String(extract(a)||'').localeCompare(String(extract(b)||''),'de',{numeric:true});
         return d ? (ascending?d:-d) : (a.indexOrder??-1)-(b.indexOrder??-1);
       });
-      for (const p of sorted) {
-        if(links.has(p)){rows.append(links.get(p));continue}
+      const keep=new Set(sorted);
+      for(const [project,link] of links)if(!keep.has(project))link.remove();
+      for (const [position,p] of sorted.entries()) {
+        if(links.has(p)){
+          const link=links.get(p);
+          updateHref(link);
+          if(link!==rows.children[position])rows.insertBefore(link,rows.children[position]||null);
+          continue;
+        }
         const a=projectLink(rows,p,'index-row');
+        if(a!==rows.children[position])rows.insertBefore(a,rows.children[position]);
         links.set(p,a);
         columns.forEach((f,i)=>add(a,'span',i===3&&p.tags.length?'chip':'',f(p)));
         a.onpointerenter=e=>{
@@ -506,6 +515,7 @@
       }
       if(old.size)settle(rows.children,old);
     }
+    refreshIndex=sort;
     sort();
   }
   function gallery() {
@@ -550,12 +560,7 @@
   function renderCollection(){
     grid.className=mode==='index'?'directory':'grid';
     if(mode==='index')listView();
-    else if(mode==='videos'){
-      const films=library.filter(p=>p.inVideos&&matchesTags(p)).flatMap(p=>p.videoRepeat?
-        [p,{...p,videoPoster:p.videoRepeat.poster,videoOrder:p.videoRepeat.order}]:[p]);
-      films.sort((a,b)=>(a.videoOrder||0)-(b.videoOrder||0)).forEach((p,i)=>card(grid,p,mode,i));
-      if(!films.length)add(grid,'p','no-films','NO VIDEOS WITH THESE TAGS');
-    }else renderGrid();
+    else renderGrid();
   }
 
   // Carry the toolbar through each change, then reveal the incoming rows in
@@ -585,13 +590,19 @@
     const tags=[...new Set(query.getAll('tag').filter(t=>site.tags.includes(t)))];
     if(mode===next&&activeTags.join()===tags.join())return;
     selected?.stopMotion();selected=null;
-    const before=mode, reuse=isGrid(before)&&isGrid(next);
+    const before=mode, same=before===next;
+    const reuse=same||(isGrid(before)&&isGrid(next));
     const tools=capture(document.querySelectorAll('.filters,.views'));
-    const old=reuse&&before===next?capture(grid.children):null;
-    for(const el of grid.querySelectorAll('.work,.visual,.index-row'))el.shift?.cancel();
+    const old=same&&next!=='index'?capture(grid.children):null;
+    if(!same||next!=='index'){
+      for(const el of grid.querySelectorAll('.work,.visual,.index-row')){
+        el.shift?.cancel();
+        el.arrival?.cancel();
+      }
+    }
     if(!reuse){
       for(const el of grid.querySelectorAll('.card'))forget(el);
-      cards.clear();grid.replaceChildren();
+      cards.clear();refreshIndex=null;grid.replaceChildren();
     }
     mode=next;activeTags=tags;
     document.title=baseTitle();
@@ -599,13 +610,14 @@
     syncLinks();
     refreshFilters(focus);
     window.updateMetadata?.(site);
-    if(reuse)renderGrid(old);
+    if(same&&next==='index')refreshIndex();
+    else if(reuse)renderGrid(old);
     else renderCollection();
     if(before!==next){
       settle(tools.keys(),tools);
       if(next==='large')animate($('.byline'),[{opacity:0},{opacity:1}],220,55);
     }
-    if(!old)revealCollection(before);
+    if(!same)revealCollection(before);
     syncPreviews();
   }
   function find() {
@@ -1026,6 +1038,10 @@
     site=await load();
     library=site.projects.filter(p=>p.inGrid!==false||p.inVideos);
     works=library.filter(p=>p.inGrid!==false);
+    // Give repeat film listings stable identities so filters can move playing cards in place.
+    filmEntries=library.filter(p=>p.inVideos).flatMap(p=>p.videoRepeat?
+      [p,{...p,videoPoster:p.videoRepeat.poster,videoOrder:p.videoRepeat.order}]:[p]);
+    filmEntries.sort((a,b)=>(a.videoOrder||0)-(b.videoOrder||0));
     activeTags=[...new Set(params.getAll('tag').filter(t=>site.tags.includes(t)))];
     mount.tabIndex=-1;showSection();
     ticker();
