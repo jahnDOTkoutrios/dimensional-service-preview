@@ -1,5 +1,7 @@
 // Secondary pages share the global layout, navigation and font.
 (() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
   function add(parent, tag, className = '', text = '') {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -22,6 +24,11 @@
     add(add(parent, 'h2', 'ds-label'), 'span', 'ds-chip', title);
   }
 
+  function telephone(parent, number, prefix) {
+    const dial = number.replace(/\(0\)/g, '').replace(/[^+\d]/g, '');
+    add(add(parent, 'div', '', prefix), 'a', '', number).href = 'tel:' + dial;
+  }
+
   function member(parent, section) {
     const card = add(parent, 'section', 'ds-person');
     if (section.image) picture(card, section.image, section.title);
@@ -38,7 +45,7 @@
       const row = add(info, 'div', '', '(E)  ');
       add(row, 'a', '', email).href = 'mailto:' + email.trim().toLowerCase();
     }
-    if (phone) add(add(info, 'div', '', '(T)  '), 'span', '', phone);
+    if (phone) telephone(info, phone, '(T)  ');
     extra.forEach(line => add(info, 'div', '', line));
   }
 
@@ -49,15 +56,15 @@
     if (address) {
       const left = add(details, 'div', 'ds-where');
       add(left, 'div', '', address.title);
-      const link = add(left, 'a');
-      if (/^https?:\/\//i.test(address.map)) link.href = address.map;
-      add(link, 'span', 'ds-desktop', address.text);
-      add(link, 'span', 'ds-mobile', address.mobileText || address.text);
+      if (address.text) {
+        const destination = address.text.trim().replace(/\n+/g, ', ').replace(/ CH-Schweiz$/, ', Schweiz');
+        add(left, 'a', '', address.text).href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(destination);
+      }
     }
     if (contact) {
       const right = add(details, 'div', 'ds-contact');
       const [phone, email, handle, ...extra] = (contact.text || '').split('\n');
-      if (phone) add(right, 'div', '', '(T) ' + phone);
+      if (phone) telephone(right, phone, '(T) ');
       if (email) add(add(right, 'div', '', '(E) '), 'a', '', email).href = 'mailto:' + email.trim();
       if (handle) {
         const instagram = add(add(right, 'div', '', '(@) '), 'a', '', handle);
@@ -73,6 +80,7 @@
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Office');
     const frame = add(group, 'div', 'ds-frame');
+    frame.setAttribute('aria-live', 'polite');
     const photos = slides.map((s, n) => {
       const img = picture(frame, s.image, s.title);
       img.draggable = false;
@@ -80,50 +88,83 @@
       return img;
     });
     if (slides.length === 1) return;
+    group.setAttribute('aria-roledescription', 'Bildergalerie');
     const controls = add(group, 'div', 'ds-pagination');
     const dots = slides.map((_, n) => {
       const dot = add(controls, 'button');
       dot.type = 'button';
-      dot.setAttribute('aria-label', 'Go to slide ' + (n + 1));
+      dot.setAttribute('aria-label', 'Bild ' + (n + 1) + ' von ' + slides.length);
       dot.setAttribute('aria-pressed', String(n === 0));
+      dot.onfocus = () => { photos[n].loading = 'eager'; };
       dot.onclick = () => move(n);
       return dot;
     });
-    let active = 0;
-    function move(index) {
-      const next = (index + slides.length) % slides.length;
-      if (next === active) return;
-      const side = index > active ? 1 : -1;
-      const old = photos[active];
-      const image = photos[next];
-      active = next;
-      dots.forEach((dot, n) => dot.setAttribute('aria-pressed', String(n === next)));
-      photos.forEach(photo => {
-        photo.getAnimations().forEach(animation => animation.cancel());
-        photo.hidden = photo !== old && photo !== image;
-      });
-      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320;
-      const motion = (el, a, b) => el.animate(
-        [{transform:'translateX(' + a + '%)'}, {transform:'translateX(' + b + '%)'}],
-        {duration, easing:'ease'}
-      );
-      motion(old, 0, -100 * side).onfinish = () => { old.hidden = old !== photos[active]; };
-      motion(image, 100 * side, 0);
+    const wrap = index => (index + slides.length) % slides.length;
+    let active = 0, start, width;
+    const translate = shift => 'translate3d(' + (shift * 100) + '%,0,0)';
+    function move(index, offset = 0, restore = false) {
+      const old = photos[active], next = photos[wrap(index)];
+      if (next === old) return;
+      const side = Math.sign(index - active);
+      if (!restore) active = wrap(index);
+      dots.forEach((dot, n) => dot.setAttribute('aria-pressed', String(n === active)));
+      for (const img of photos) {
+        img.getAnimations?.().forEach(animation => animation.cancel());
+        img.hidden = img !== old && img !== next;
+        img.style.transform = '';
+        img.setAttribute('aria-hidden', String(img !== photos[active]));
+      }
+      function animate(img, from, to) {
+        img.style.transform = translate(to);
+        if (reduced.matches || !img.animate) { img.hidden = to !== 0; return; }
+        const transition = img.animate([{transform: translate(from)}, {transform: translate(to)}], {
+          duration: restore ? 220 : 360, easing: 'cubic-bezier(.22,.72,.2,1)'
+        });
+        transition.onfinish = () => { img.hidden = img !== photos[active]; };
+      }
+      animate(old, offset, restore ? 0 : -side);
+      animate(next, offset + side, restore ? side : 0);
     }
-    let start;
-    const right = e => e.clientX > frame.getBoundingClientRect().left + frame.clientWidth / 2;
-    frame.onpointermove = e => frame.classList.toggle('ds-next', right(e));
+    function warm() {
+      width = frame.clientWidth;
+      photos[wrap(active - 1)].loading = photos[wrap(active + 1)].loading = 'eager';
+    }
+    frame.onpointerenter = warm;
+    frame.onpointermove = e => {
+      if (!e.isPrimary) return;
+      if (!start) {
+        frame.classList.toggle('ds-next', e.offsetX > width / 2);
+        return;
+      }
+      const shift = Math.max(-1, Math.min(1, (e.clientX - start.x) / width));
+      if (reduced.matches || (!start.shift && Math.abs(shift * width) < 5)) return;
+      if (!start.shift || Math.sign(start.shift) !== Math.sign(shift)) {
+        const neighbor = photos[wrap(active - Math.sign(shift))];
+        photos.forEach(img => {
+          img.getAnimations?.().forEach(animation => animation.cancel());
+          img.hidden = img !== photos[active] && img !== neighbor;
+        });
+      }
+      start.shift = shift;
+      photos[active].style.transform = translate(shift);
+      photos[wrap(active - Math.sign(shift))].style.transform = translate(shift - Math.sign(shift));
+    };
     frame.onpointerdown = e => {
       if (!e.isPrimary || e.button !== 0) return;
-      start = e.clientX;
+      warm();
+      start = {x: e.clientX, shift: 0};
       frame.setPointerCapture(e.pointerId);
     };
-    frame.onpointercancel = () => { start = undefined; };
+    frame.onpointercancel = frame.onlostpointercapture = () => {
+      if (start?.shift) move(active - Math.sign(start.shift), start.shift, true);
+      start = null;
+    };
     frame.onpointerup = e => {
-      if (start === undefined || !e.isPrimary) return;
-      const dx = start - e.clientX;
-      start = undefined;
-      move(active + (Math.abs(dx) > 24 ? Math.sign(dx) : right(e) ? 1 : -1));
+      if (!start || !e.isPrimary) return;
+      const dx = start.x - e.clientX;
+      const side = start.shift ? -Math.sign(start.shift) : Math.abs(dx) > 24 ? Math.sign(dx) : e.offsetX > width / 2 ? 1 : -1;
+      move(active + side, start.shift, !!start.shift && Math.abs(dx) <= 24);
+      start = null;
     };
     controls.onkeydown = e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -131,6 +172,90 @@
       move(active + (e.key === 'ArrowRight' ? 1 : -1));
       dots[active].focus({preventScroll:true});
     };
+  }
+
+  // One preview, rendered only after a deliberate hover, focus or tap. The
+  // pointer path updates one transform per frame, without layout measurements.
+  function previewTerms(page) {
+    const buttons = page.querySelectorAll('.ds-term');
+    if (!buttons.length) return;
+    const layer = add(page, 'div', 'ds-preview');
+    layer.id = 'ds-preview';
+    const img = add(layer, 'img');
+    img.alt = '';
+    img.decoding = 'async';
+    let active, timer, frame, x, y, w, h, pointer, above, before;
+    function hide() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      frame = 0;
+      active?.setAttribute('aria-expanded', 'false');
+      active = null;
+      layer.classList.remove('ds-show');
+    }
+    function position() {
+      frame = 0;
+      const anchor = pointer ? null : active.getBoundingClientRect();
+      if (anchor) {
+        if (anchor.bottom < 0 || anchor.top > innerHeight) return hide();
+        above = anchor.bottom + h + 26 > innerHeight && anchor.top > innerHeight - anchor.bottom;
+      }
+      const left = anchor ? anchor.left + (anchor.width - w) / 2 :
+        before ? x - w - 14 : x + 14;
+      const top = above ? (anchor?.top ?? y) - 14 - h : (anchor?.bottom ?? y) + 14;
+      const clamp = (n, max) => Math.round(Math.max(12, Math.min(n, max - 12)));
+      layer.style.transform = 'translate3d(' + clamp(left, innerWidth - w) + 'px,' + clamp(top, innerHeight - h) + 'px,0)';
+    }
+    function reveal() {
+      if (!active || img.getAttribute('src') !== active.dataset.preview) return;
+      w = img.offsetWidth;
+      h = img.offsetHeight;
+      // Keep the same side throughout a hover, even when a long term crosses
+      // the point at which the preview would normally flip sides.
+      before = x + w + 26 > innerWidth;
+      above = y + h + 26 > innerHeight;
+      position();
+      if (active) layer.classList.add('ds-show');
+    }
+    img.onload = reveal;
+    img.onerror = () => { if (img.getAttribute('src') === active?.dataset.preview) hide(); };
+    function show(button, e) {
+      hide();
+      active = button;
+      pointer = !!e;
+      x = e?.clientX;
+      y = e?.clientY;
+      button.setAttribute('aria-expanded', 'true');
+      // Skip incidental crossings between two lines of text.
+      timer = setTimeout(() => {
+        img.alt = button.textContent;
+        if (img.complete && img.naturalWidth && img.getAttribute('src') === button.dataset.preview) reveal();
+        else img.src = button.dataset.preview;
+      }, pointer ? 50 : 0);
+    }
+    for (const button of buttons) {
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', layer.id);
+      button.onpointerenter = e => { if (e.pointerType === 'mouse') show(button, e); };
+      button.onpointermove = e => {
+        if (active !== button || !pointer || reduced.matches) return;
+        x = e.clientX;
+        y = e.clientY;
+        if (!frame && layer.classList.contains('ds-show')) frame = requestAnimationFrame(position);
+      };
+      button.onpointerleave = () => { if (active === button && pointer) hide(); };
+      button.onfocus = () => { if (button.matches(':focus-visible')) show(button); };
+      button.onblur = () => { if (active === button) hide(); };
+      button.onclick = () => { if (active === button) hide(); else show(button); };
+    }
+    document.addEventListener('pointerdown', e => { if (active && !active.contains(e.target)) hide(); });
+    document.addEventListener('keydown', e => { if (active && e.key === 'Escape') hide(); });
+    window.addEventListener('resize', hide);
+    window.addEventListener('scroll', () => {
+      if (!active) return;
+      if (pointer || !active.matches(':focus-visible')) hide();
+      else if (!frame && layer.classList.contains('ds-show')) frame = requestAnimationFrame(position);
+    }, {passive: true});
   }
 
   // Keep service text editable as plain paragraphs. Terms whose wording has
@@ -143,24 +268,68 @@
     for (const {at, term, image, plain} of terms) {
       if (at < offset) continue;
       paragraph.append(text.slice(offset, at));
-      const keyword = add(paragraph, 'span', plain ? 'ds-term ds-plain' : 'ds-term', term);
-      keyword.tabIndex = 0;
-      const img = picture(keyword, image, '', 'ds-hover');
-      function position(x, y) {
-        const height = img.offsetHeight;
-        const width = img.offsetWidth || height * 0.8;
-        const top = y + height + 14 > innerHeight ? y - height - 14 : y + 14;
-        img.style.top = Math.max(0, top) + 'px';
-        img.style.left = Math.max(0, x + width > innerWidth ? x - width : x) + 'px';
-      }
-      keyword.onpointerenter = keyword.onpointermove = e => position(e.clientX, e.clientY);
-      keyword.onfocus = () => {
-        const r = keyword.getBoundingClientRect();
-        position(r.x + r.width / 2, r.y + r.height / 2);
-      };
+      const keyword = add(paragraph, 'button', plain ? 'ds-term ds-plain' : 'ds-term', term);
+      keyword.type = 'button';
+      keyword.dataset.preview = image;
       offset = at + term.length;
     }
     paragraph.append(text.slice(offset));
+  }
+
+  // Defer MP4 requests until the corresponding section approaches the screen.
+  // Offscreen or covered clips keep their place without continuing to decode.
+  function watchVideos(page) {
+    const clips = page.querySelectorAll('.ds-strip video');
+    if (!clips.length) return;
+    const visible = new Set();
+    const blocked = () => document.hidden || document.querySelector('dialog[open],body.menu');
+    function sync() {
+      const covered = blocked();
+      for (const clip of clips) {
+        if (covered || !visible.has(clip)) {
+          if (!clip.paused) clip.pause();
+          continue;
+        }
+        if (!clip.src) clip.src = clip.dataset.src;
+        if (clip.dataset.manual || reduced.matches || navigator.connection?.saveData) {
+          if (!navigator.connection?.saveData) clip.preload = 'metadata';
+          clip.controls = true;
+          continue;
+        }
+        if (clip.paused) clip.play().catch(error => {
+          if (error.name !== 'AbortError') clip.controls = true;
+        });
+      }
+    }
+    const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      sync();
+    });
+    for (const clip of clips) {
+      clip.onplay = () => { delete clip.dataset.manual; };
+      clip.onpause = () => {
+        if (visible.has(clip) && !blocked()) {
+          clip.dataset.manual = 'true';
+          clip.controls = true;
+        }
+      };
+      clip.onclick = () => { if (!clip.controls) clip.pause(); };
+      clip.onfocus = () => { if (clip.matches(':focus-visible')) clip.controls = true; };
+      if (observer) observer.observe(clip);
+      else visible.add(clip);
+    }
+    if (!observer) sync();
+    const dialogs = new MutationObserver(sync);
+    document.querySelectorAll('dialog').forEach(el => dialogs.observe(el, {attributeFilter: ['open']}));
+    dialogs.observe(document.body, {attributeFilter: ['class']});
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) for (const clip of clips) clip.pause();
+      sync();
+    });
   }
 
   function media(section, data) {
@@ -170,11 +339,12 @@
     if (data.image) picture(strip, data.image, data.title);
     if (data.video) {
       const clip = add(strip, 'video');
-      clip.playsInline = clip.autoplay = clip.muted = clip.loop = true;
+      clip.playsInline = clip.muted = clip.loop = true;
       clip.preload = 'none';
+      clip.tabIndex = 0;
       clip.setAttribute('aria-label', data.title || 'Video');
       clip.style.aspectRatio = 'auto ' + (data.ratio || '16 / 9');
-      clip.src = data.video;
+      clip.dataset.src = data.video;
     }
   }
 
@@ -236,11 +406,15 @@
     const content = site.pages[slug] || [];
     const page = add(container, 'article', 'ds-info ds-' + slug);
     page.lang = 'de-CH';
-    if (slug === 'about') return about(page, content);
-    if (slug === 'services') add(page, 'h1', 'ds-mobile-title', 'SERVICES');
-    for (const item of content) {
-      if (item.type === 'headline') add(page, 'h1', 'ds-headline', item.title);
-      else block(page, item);
+    if (slug === 'about') about(page, content);
+    else {
+      if (slug === 'services') add(page, 'h1', 'ds-mobile-title', 'SERVICES');
+      for (const item of content) {
+        if (item.type === 'headline') add(page, 'h1', 'ds-headline', item.title);
+        else block(page, item);
+      }
     }
+    previewTerms(page);
+    watchVideos(page);
   };
 })();

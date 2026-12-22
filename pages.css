@@ -24,7 +24,17 @@
 }
 .ds-info :is(p,.ds-where,.ds-contact) {white-space: pre-line}
 .ds-info :is(img,video) {display: block; width: 100%; height: auto; border-radius: 15px}
-.ds-info :is(img,video)[hidden], .ds-info .ds-mobile, .ds-info .ds-mobile-title {display: none}
+.ds-info :is(img,video)[hidden], .ds-info .ds-mobile {display: none}
+@media (min-width: 901px) {
+  .ds-info .ds-mobile-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .ds-info .ds-label {text-align: center; line-height: 1.2}
 .ds-info .ds-chip {
   border-radius: 8px;
@@ -33,7 +43,9 @@
   padding: 2px 8px 3px;
   margin-right: 5px;
 }
-.ds-info a:hover {text-decoration: underline; text-underline-offset: 3px}
+.ds-info a {text-underline-offset: 3px; transition: color .16s}
+.ds-info a:is(:hover,:focus-visible) {text-decoration: underline}
+.ds-info :is(button,a,video) {scroll-margin-block: 120px}
 
 /* About */
 .ds-about > .ds-label, .ds-about > .ds-section {margin: 10vw auto 4vw}
@@ -41,7 +53,7 @@
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   gap: var(--gutter);
-  font-size: 16px;
+  font-size: min(16px,1.3vw);
   line-height: 1.2;
 }
 .ds-person {
@@ -50,11 +62,11 @@
   grid-template-rows: subgrid;
   min-width: 0;
 }
-.ds-person img {aspect-ratio: auto 1 / 1}
+.ds-person img {aspect-ratio: 1; object-fit: cover}
 .ds-bio {grid-row: 2; white-space: pre-wrap; overflow-wrap: anywhere}
 .ds-bio h3 {margin-bottom: 1.2em}
 .ds-bio div :is(a,span) {color: #b5b5b5}
-.ds-bio div a:hover {color: var(--ink)}
+.ds-bio div a:is(:hover,:focus-visible) {color: var(--ink)}
 .ds-gallery {width: 100%}
 .ds-frame {
   position: relative;
@@ -62,10 +74,11 @@
   overflow: hidden;
   border-radius: 15px;
   cursor: url(assets/pages/cursor_prev.svg) 6 6, w-resize;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
 }
 .ds-frame.ds-next {cursor: url(assets/pages/cursor_next.svg) 6 6, e-resize}
+.ds-frame:has(> :only-child) {cursor: auto}
 .ds-frame img {
   position: absolute;
   inset: 0;
@@ -76,6 +89,7 @@
 }
 .ds-pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   padding-top: 10px;
   line-height: 0;
@@ -89,9 +103,15 @@
   height: 20px;
   padding: 0;
   margin: 6px;
+  position: relative;
   cursor: pointer;
+  transition: background-color .18s, transform .2s cubic-bezier(.22,.72,.2,1);
 }
-.ds-pagination button[aria-pressed="true"] {background: var(--ink)}
+.ds-pagination button::after {content: ''; position: absolute; inset: -7px}
+.ds-pagination button[aria-pressed="true"] {background: var(--ink); transform: scale(1.05)}
+@media (hover:hover) {
+  .ds-pagination button[aria-pressed="false"]:hover {transform: scale(.8)}
+}
 .ds-details {
   display: grid;
   grid-template-columns: 4fr 3fr;
@@ -105,7 +125,8 @@
   position: relative;
   padding-left: 4ch;
 }
-.ds-where::before {content: "→"; position: absolute; left: 0}
+.ds-where::before {content: "→"; position: absolute; left: 0; transition: transform .22s}
+.ds-where:has(a:is(:hover,:focus-visible))::before {transform: translateX(1ch)}
 .ds-contact {grid-column: 2; overflow-wrap: anywhere}
 
 /* Services */
@@ -122,7 +143,9 @@
   line-height: 1.2;
   border: 1px solid currentColor;
   border-radius: 120px;
-  cursor: text;
+  cursor: pointer;
+  text-align: inherit;
+  transition: background-color .14s, color .14s, border-color .14s;
 }
 .ds-term.ds-plain {
   display: inline;
@@ -133,21 +156,31 @@
   border: 0;
   cursor: pointer;
 }
-.ds-term:not(.ds-plain):is(:hover,:focus-visible) {
+.ds-term:not(.ds-plain)[aria-expanded="true"] {
   background: var(--ink);
   color: var(--paper);
   border-color: var(--ink);
 }
-.ds-info img.ds-hover {
+.ds-preview {
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 9;
   pointer-events: none;
-  height: min(400px, 95vh);
-  width: auto;
-  opacity: 0;
-  transition: opacity .2s;
+  visibility: hidden;
+  transition: visibility 0s .12s;
 }
-.ds-term:is(:hover,:focus-visible) img.ds-hover {opacity: 1}
+.ds-info .ds-preview img {
+  width: auto;
+  max-width: calc(100vw - 24px);
+  max-height: min(400px, 50vh - 36px);
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(5px) scale(.98);
+  transition: opacity .12s, transform .22s cubic-bezier(.22,.72,.2,1);
+}
+.ds-preview.ds-show {visibility: visible; transition-delay: 0s}
+.ds-preview.ds-show img {opacity: 1; transform: none}
 .ds-section.ds-linked {margin-top: 10vw; line-height: 1.2}
 .ds-linked .ds-cta {
   display: inline-block;
@@ -158,8 +191,9 @@
   color: white;
   background: #0a0a0a;
   border: 1px solid black;
+  transition: color .16s, background-color .16s;
 }
-.ds-linked .ds-cta:hover {background: white; color: black; text-decoration: none}
+.ds-linked .ds-cta:is(:hover,:focus-visible) {background: white; color: black; text-decoration: none}
 
 /* Digitale Ausstattung */
 .ds-digital {
@@ -183,6 +217,9 @@
   align-items: end;
 }
 .ds-strip.ds-pair {grid-template-columns: calc(3 * var(--column) - var(--gutter)) minmax(0, 1fr)}
+.ds-strip > * {min-width: 0}
+.ds-strip.ds-pair img {aspect-ratio: auto 4 / 3}
+.ds-strip video {background: #f5f5f5; cursor: pointer}
 .ds-digital ol {list-style: decimal; padding-left: 40px; padding-bottom: 16px}
 .ds-digital li::marker {font-size: 16px}
 .ds-digital li + li {margin-top: 16px}
@@ -223,15 +260,22 @@
   .ds-contact {margin-top: 5vw}
   .ds-section + .ds-section {margin-top: 15vw}
   .ds-section .ds-label {margin-bottom: 20px}
-  .ds-term, .ds-term:not(.ds-plain):is(:hover,:focus-visible) {
+  .ds-term, .ds-term:not(.ds-plain)[aria-expanded="true"] {
     display: inline;
+    vertical-align: baseline;
+    max-width: 100%;
     margin: 0;
     padding: 0;
     border: 0;
+    line-height: inherit;
+    text-decoration: underline;
+    text-underline-offset: .16em;
+    text-decoration-thickness: 1px;
     color: inherit;
     background: transparent;
   }
-  .ds-info img.ds-hover {display: none}
+  .ds-term:not([aria-expanded="true"]) {text-decoration-color: #aaa}
+  .ds-info .ds-preview img {max-height: min(400px, 50svh - 48px); max-width: 78vw}
   .ds-digital .ds-headline {width: 11ch; font-size: 20px; margin: 0 auto 15vw}
   .ds-digital .ds-label {font-size: 20px}
   .ds-digital .ds-label:has(+ ol) {font-size: 24px}
@@ -240,6 +284,20 @@
   .ds-strip.ds-pair {grid-template-columns: 1fr}
   .ds-digital ol {padding-left: 32px}
 }
+@media (min-width: 620px) and (max-width: 900px) {
+  .ds-people {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw; font-size: clamp(12px,1.7vw,15px)}
+  .ds-person {display: grid}
+  .ds-person + .ds-person, .ds-bio {margin-top: 0}
+  .ds-bio div :is(a,span) {display: block}
+  .ds-details {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); font-size: clamp(14px,1.85vw,16px)}
+  .ds-contact {margin-top: 0}
+  .ds-section + .ds-section {margin-top: 10vw}
+  .ds-digital .ds-headline {width: auto; font-size: 6vw; margin-bottom: 10vw}
+}
+@media (max-width: 360px) {
+  .ds-bio,.ds-details {font-size: 16px}
+  .ds-where {padding-left: 3ch}
+}
 @media (prefers-reduced-motion: reduce) {
-  .ds-info img.ds-hover {transition: none}
+  .ds-where::before, .ds-pagination button {transform: none !important; transition: none}
 }

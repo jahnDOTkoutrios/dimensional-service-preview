@@ -260,7 +260,7 @@
         const index = Number(row.dataset.index);
         const project = ordered[index];
         const image = $('img', row);
-        const thumb = project.image || project.videoPoster;
+        const thumb = (project.image || project.videoPoster || '').replace(/^assets\/posters\/([0-9a-f]{16})\.jpg$/, 'assets/responsive/$1-224.webp');
         if (thumb) source(thumb).then(url => { image.src = url; }).catch(() => image.hidden = true);
         image.onerror = () => image.hidden = true;
         if (project.animation) hoverPreview(row, project.animation);
@@ -651,21 +651,19 @@
           input.oninput = () => section.text = $$('[name=contact]', left).map(node => node.value).join('\n');
         }
       } else if (!heading && type !== 'slide') {
-        for (const name of 'mobileText' in section ? ['text','mobileText'] : ['text']) {
-          const caption = type === 'steps' ? 'Steps, one per line' :
-            type === 'address' ? (name === 'text' ? 'Desktop address' : 'Mobile address') : 'Text';
-          const label = document.createElement('label');
-          label.className = 'field';
-          label.innerHTML = '<span>' + caption + '</span><textarea rows="' + (type === 'address' ? 2 : 6) + '"></textarea>';
-          const area = $('textarea', label);
-          area.value = section[name] || '';
-          area.oninput = () => section[name] = area.value;
-          left.append(label);
+        const caption = type === 'steps' ? 'Steps, one per line' :
+          type === 'address' ? 'Address · also used for Google Maps' : 'Text';
+        const label = document.createElement('label');
+        label.className = 'field';
+        label.innerHTML = '<span>' + caption + '</span><textarea rows="' + (type === 'address' ? 2 : 6) + '"></textarea>';
+        const area = $('textarea', label);
+        area.value = section.text || '';
+        area.oninput = () => section.text = area.value;
+        left.append(label);
+        if (type === 'address') {
+          delete section.mobileText;
+          delete section.map;
         }
-      }
-      if ('map' in section) {
-        left.insertAdjacentHTML('beforeend', field('Map link', 'map', section.map, 'type="url"'));
-        $('[name=map]', left).oninput = event => section.map = event.target.value;
       }
       if ($('[name=heading]', left)) $('[name=heading]', left).oninput = event => section.title = event.target.value;
       if (Array.isArray(section.previews)) {

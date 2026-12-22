@@ -2805,9 +2805,7 @@
       {
         "type": "address",
         "title": "ATELIER LOMANN",
-        "text": "Pumpwerkstrasse 41\n8105 Regensdorf CH-Schweiz",
-        "mobileText": "Althardstrasse 147\n8105 Regensdorf CH-Schweiz",
-        "map": "https://goo.gl/maps/oE6G7wbd2ptQ2KgDA"
+        "text": "Pumpwerkstrasse 41\n8105 Regensdorf CH-Schweiz"
       },
       {
         "type": "contact",
