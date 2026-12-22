@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en" data-mode="preview">
+<html lang="de-CH" data-mode="preview">
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
+  <meta name="application-name" content="Dimensional Service™">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dimensional Service™ by Atelier Lomann. Custom, Scenography, Fundus, Studio.">
   <title>DIMENSIONAL SERVICE™</title>
   <link rel="preload" href="assets/mono.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="site.css?v=55ecb08daea0">
+  <link rel="stylesheet" href="site.css?v=2bff2b7e4e93">
   <link rel="stylesheet" href="pages.css?v=f328dec12b69">
-  <script defer src="admin/demo.js?v=239f25cc7a33"></script>
+  <script defer src="admin/demo.js?v=44d7e4955281"></script>
   <script defer src="assets/posters.js?v=19df1a42fa13"></script>
-  <script defer src="pages.js?v=556a5efed30d"></script>
-  <script defer src="site.js?v=df18e6f161ff"></script>
+  <script defer src="pages.js?v=2eb9e02f50cc"></script>
+  <script defer src="metadata.js?v=3e366bc5491e"></script>
+  <script defer src="site.js?v=9a3b4980f9e9"></script>
 </head>
 <body>
   <header id="mast">
@@ -32,10 +34,19 @@
   <footer><div class="ticker"></div></footer>
   <dialog id="search" aria-label="Search projects">
     <form role="search">
-      <input type="search" placeholder="SEARCH…" aria-label="Search" autocomplete="off" spellcheck="false">
+      <input type="search" placeholder="SEARCH…" aria-label="Search projects, clients, credits or year" aria-controls="search-results" autocomplete="off" spellcheck="false" enterkeyhint="search" autofocus>
+      <button type="button" class="clear-search" aria-label="Clear search and filters" hidden>CLEAR</button>
       <button type="button" class="close" aria-label="Close search"></button>
     </form>
-    <div class="results"></div>
+    <div class="search-tools">
+      <div class="search-tags" role="group" aria-label="Filter by service"></div>
+      <span role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <div class="results" id="search-results"></div>
+    <div class="search-empty" hidden>
+      <p>NO PROJECTS FOUND</p>
+      <button type="button">SHOW ALL PROJECTS</button>
+    </div>
   </dialog>
   <dialog id="detail" aria-label="Project">
     <a class="back" href="./" aria-label="Back to projects"></a>

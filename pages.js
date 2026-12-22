@@ -251,6 +251,7 @@
     document.addEventListener('pointerdown', e => { if (active && !active.contains(e.target)) hide(); });
     document.addEventListener('keydown', e => { if (active && e.key === 'Escape') hide(); });
     window.addEventListener('resize', hide);
+    window.addEventListener('ds:navigate', hide);
     window.addEventListener('scroll', () => {
       if (!active) return;
       if (pointer || !active.matches(':focus-visible')) hide();
@@ -282,11 +283,12 @@
     const clips = page.querySelectorAll('.ds-strip video');
     if (!clips.length) return;
     const visible = new Set();
-    const blocked = () => document.hidden || document.querySelector('dialog[open],body.menu');
+    const blocked = () => !page.isConnected || document.hidden || document.querySelector('dialog[open],body.menu');
     function sync() {
       const covered = blocked();
       for (const clip of clips) {
         if (covered || !visible.has(clip)) {
+          clip.muted = true;
           if (!clip.paused) clip.pause();
           continue;
         }
@@ -316,7 +318,12 @@
           clip.controls = true;
         }
       };
-      clip.onclick = () => { if (!clip.controls) clip.pause(); };
+      clip.onclick = () => {
+        if (clip.controls) return;
+        for (const other of clips) if (other !== clip) other.muted = true;
+        clip.muted = !clip.muted;
+        if (clip.paused) clip.play().catch(() => { clip.controls = true; });
+      };
       clip.onfocus = () => { if (clip.matches(':focus-visible')) clip.controls = true; };
       if (observer) observer.observe(clip);
       else visible.add(clip);
@@ -325,6 +332,7 @@
     const dialogs = new MutationObserver(sync);
     document.querySelectorAll('dialog').forEach(el => dialogs.observe(el, {attributeFilter: ['open']}));
     dialogs.observe(document.body, {attributeFilter: ['class']});
+    window.addEventListener('ds:navigate', sync);
     document.addEventListener('visibilitychange', sync);
     reduced.addEventListener('change', () => {
       if (reduced.matches) for (const clip of clips) clip.pause();
