@@ -477,10 +477,40 @@
     }
     return null;
   }
-  async function sendFile(file, progress) {
+  const mediaMeta = new Map();
+  function remember(url, meta) {
+    if (meta) mediaMeta.set(url, {...meta, src:url});
+  }
+  function bindVideo(data, value) {
+    const meta = mediaMeta.get(value);
+    delete data.ratio;
+    delete data.videoMeta;
+    if (meta) {
+      data.videoMeta = {...meta};
+      data.ratio = meta.width / meta.height;
+    }
+  }
+  function uploadSummary(size, file, meta) {
+    const format = bytes => bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + ' MiB' : Math.ceil(bytes / 1024) + ' KiB';
+    const result = size > file.size * 1.05 ? format(size) + ' → ' + format(file.size) : format(file.size);
+    return result + (meta ? meta.loop ? ' · Silent loop' : meta.hasAudio ? ' · Sound kept' : ' · Silent film' : '');
+  }
+  async function sendFile(file, report, role = 'film') {
+    if (file.size > (session?.maxFileBytes ?? maxSize)) throw new Error('Choose a file smaller than 1 GiB.');
+    if (!demo && !session.maxUploadBytes) throw new Error('Uploads are disabled on this server.');
+    if (!window.PortfolioMedia) throw new Error('Reload the editor before uploading files.');
+    const prepared = await window.PortfolioMedia.prepare(file, role, report);
+    const {meta, poster} = prepared;
+    report('Uploading…');
+    if (poster) meta.poster = await storeFile(poster, () => {});
+    const url = await storeFile(prepared.file, n => report('Uploading · ' + n + '%'), meta);
+    remember(url, meta);
+    return {url, name:prepared.file.name, meta, summary:uploadSummary(file.size, prepared.file, meta)};
+  }
+  async function storeFile(file, progress, meta) {
     if (!file.size) throw new Error('Choose a non-empty media file.');
     if (file.size > (session?.maxFileBytes ?? maxSize)) throw new Error('Choose a file smaller than 1 GiB.');
-    if (demo) return preview.upload(file);
+    if (demo) return preview.upload(file, meta);
     const bytes = session.maxUploadBytes;
     if (!bytes) throw new Error('Uploads are disabled on this server.');
     const total = Math.ceil(file.size / bytes);
@@ -491,6 +521,7 @@
       data.append('uploadId', id);
       data.append('total', total);
       data.append('index', i);
+      if (meta && i === total - 1) data.append('videoMeta', JSON.stringify(meta));
       const result = await post('upload', data);
       if (result.url) return result.url;
       if (result.next !== i + 1) throw new Error('Upload interrupted. Please try again.');
@@ -531,7 +562,10 @@
       if (owner) item.uses.push({owner, role});
       if (poster && poster !== url) item.poster ||= poster;
     }
-    for (const file of uploads) add(file.url, '', '', '', file.name);
+    for (const file of uploads) {
+      remember(file.url, file.meta);
+      add(file.url, '', '', file.meta?.poster, file.name);
+    }
     // Keep original media selectable and show which files a restore would use.
     const archived = (site.trash || []).map(({project}) => ({...project, title:project.title + ' · Trash'}));
     for (const p of [...site.projects, ...archived]) {
@@ -592,7 +626,7 @@
     dialog.showModal();
   }
 
-  async function mediaLibrary(host, {label, accept = mediaTypes, multiple = false, use, allowEmbed = false} = {}) {
+  async function mediaLibrary(host, {label, role = 'film', accept = mediaTypes, multiple = false, use, allowEmbed = false} = {}) {
     const picking = !!use;
     const root = document.createElement('section');
     root.className = 'library';
@@ -721,15 +755,14 @@
       const failed = [], added = [];
       try {
         for (const [i, file] of incoming.entries()) {
-          const text = 'Uploading ' + (i + 1) + ' of ' + incoming.length;
+          const text = (i + 1) + ' of ' + incoming.length;
           status.textContent = text;
           if (!accepts(file, accept)) {
             failed.push(file.name + ' · Unsupported format');
             continue;
           }
           try {
-            const url = await sendFile(file, n => { status.textContent = text + ' · ' + n + '%'; });
-            added.push({url, name:file.name});
+            added.push(await sendFile(file, step => { status.textContent = text + ' · ' + step; }, role));
           } catch (error) { failed.push(file.name + ' · ' + error.message); }
         }
       } finally {
@@ -746,7 +779,7 @@
         limit = 48;
         $('.library-scroll', root).scrollTop = 0;
       }
-      status.textContent = failed.length ? failed.join(' · ') : added.length + (added.length === 1 ? ' file uploaded' : ' files uploaded');
+      status.textContent = failed.length ? failed.join(' · ') : added.length === 1 ? '1 file uploaded · ' + added[0].summary : added.length + ' files uploaded';
       refresh();
     }
     uploadButton.onclick = () => input.click();
@@ -774,15 +807,17 @@
     if (root.isConnected) refresh();
   }
 
-  function asset(container, data, key, label, {wide = false, motion = false} = {}) {
+  function asset(container, data, key, label, {wide = false, motion = false, onUpdate} = {}) {
     const node = document.createElement('div');
     node.className = 'asset' + (wide ? ' wide' : '');
     node.setAttribute('role', 'group');
     node.setAttribute('aria-label', label);
     const videoOnly = key === 'video' && !data.credits;
+    const role = key === 'animation' ? 'loop' : key === 'image' && data.credits ? 'cover' : 'film';
     const extensions = videoOnly ? videoTypes : motion ? mediaTypes : imageTypes;
     const type = extensions === imageTypes ? 'image' : extensions === videoTypes ? 'video' : 'image or video';
-    node.innerHTML = '<div class="asset-label">' + esc(label) + '</div>' +
+    node.innerHTML = '<div class="asset-label">' + esc(label) +
+      (role === 'loop' ? ' · 6 s max, silent' : '') + '</div>' +
       '<input type="file" accept="' + extensions + '" aria-label="Upload ' + esc(label) + '" hidden>' +
       '<div class="asset-stage"><div class="asset-frame"></div>' +
       '<div class="asset-actions">' +
@@ -824,6 +859,11 @@
           media = document.createElement('video');
           media.playsInline = true;
           media.preload = 'metadata';
+          if (data.videoMeta?.src === value && data.videoMeta.poster) {
+            media.poster = await source(data.videoMeta.poster);
+            if (value !== data[key]) return;
+            media.preload = 'none';
+          }
           if (key === 'animation' && !matchMedia('(prefers-reduced-motion: reduce)').matches) media.muted = media.loop = media.autoplay = true;
           else media.controls = true;
         } else {
@@ -837,8 +877,13 @@
       } catch { if (value === data[key]) problem(); }
     }
     function update(value) {
-      if (key === 'video' && value !== data[key]) delete data.ratio;
+      if (key === 'video' && value !== data[key]) {
+        const auto = data.credits && (!data.videoPoster || data.videoPoster === data.videoMeta?.poster);
+        bindVideo(data, value);
+        if (auto) data.videoPoster = data.videoMeta?.poster || '';
+      }
       data[key] = value;
+      onUpdate?.();
       dirty();
       render();
     }
@@ -870,9 +915,14 @@
       }
     };
     $('.browse', node).onclick = () => chooseMedia(label, {
-      accept:extensions,
+      accept:extensions, role,
       allowEmbed:key === 'video' && !videoOnly,
       use:([path]) => {
+        // A film reused as a hover asset needs its own short, silent file.
+        if (role === 'loop' && isMovie(path) && !mediaMeta.get(path)?.loop &&
+            (preview.isLocal(path) || /^media\/uploads\/[\w-]+\.\w+$/i.test(path))) {
+          return receive(null, path);
+        }
         update(path);
         address.parentNode.hidden = true;
       }
@@ -899,10 +949,10 @@
       stage.classList.remove('over');
       receive(event.dataTransfer.files[0]);
     };
-    async function receive(file) {
-      if (!file || node.inert) return;
+    async function receive(file, existing) {
+      if ((!file && !existing) || node.inert) return;
       picker.value = '';
-      if (!accepts(file, extensions)) {
+      if (file && !accepts(file, extensions)) {
         if (extensions === videoTypes) return message('Choose an MP4, M4V, WebM or MOV video.');
         return message(motion ? 'Choose a JPG, PNG, GIF, WebP, AVIF, MP4, WebM or MOV file.' : 'Choose a JPG, PNG, GIF, WebP or AVIF image.');
       }
@@ -910,10 +960,22 @@
       refreshPublish();
       node.inert = true;
       progress.hidden = false;
-      progress.textContent = 'Uploading…';
+      progress.textContent = 'Preparing…';
       try {
-        const path = await sendFile(file, n => { progress.textContent = 'Uploading ' + n + '%'; });
-        update(path);
+        if (existing) {
+          let blob;
+          if (preview.isLocal(existing)) {
+            blob = await preview.file(existing);
+          } else {
+            const response = await fetch(await source(existing), {mode:'same-origin'});
+            if (response.ok) blob = await response.blob();
+          }
+          if (!blob) throw new Error('Could not read this film. Try uploading the original file.');
+          file = new File([blob], filename(existing), {type:blob.type});
+        }
+        const uploaded = await sendFile(file, step => { progress.textContent = step; }, role);
+        update(uploaded.url);
+        message(uploaded.summary);
         address.parentNode.hidden = true;
       } catch (error) { message(error.message, 8000); }
       finally {
@@ -924,6 +986,7 @@
       }
     }
     render();
+    return render;
   }
 
   function editor(body, submit) {
@@ -1005,9 +1068,9 @@
     const container = $('#media');
     asset(container, item, 'image', 'Cover image');
     asset(container, item, 'animation', 'Hover image or loop', {motion:true});
-    asset(container, item, 'video', 'Project video or photo', {wide:true, motion:true});
+    asset(container, item, 'video', 'Project video or photo', {wide:true, motion:true, onUpdate:() => renderPoster()});
     const posters = $('#optional-poster .asset-grid');
-    asset(posters, item, 'videoPoster', 'Poster image', {wide:true});
+    const renderPoster = asset(posters, item, 'videoPoster', 'Poster image', {wide:true});
     if (item.videoRepeat) {
       asset(posters, item.videoRepeat, 'poster', 'Second entry in Videos', {wide:true});
       posters.insertAdjacentHTML('afterend', '<p class="hint">Remove the second poster to list the film only once.</p>');

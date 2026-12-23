@@ -914,7 +914,10 @@
     } else if(src) {
       const film=add(stage,'div','film');
       const format=archiveFormat(src);
-      let ratio=format?.ratio||16/9;
+      // Ignore metadata left over from a different upload after a replacement.
+      const meta=p.video&&p.videoMeta?.src===p.video?p.videoMeta:null;
+      const measured=meta?.width>0&&meta.height>0?meta.width/meta.height:0;
+      let ratio=format?.ratio||(Number.isFinite(measured)&&measured>0?measured:16/9);
       film.style.setProperty('--native-ratio',ratio);
       const v=add(film,'video');
       filmCover(film,p);
@@ -923,7 +926,7 @@
       sound.setAttribute('aria-label','Sound');
       sound.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 6v6h4l5 5V1L4 6H0Z"/><g stroke="currentColor" stroke-width="2" fill="none"><path class="off" d="M17.3 5.7l-6.6 6.6 M10.7 5.7l6.6 6.6"/><path class="on" d="M11 5.5q3.5 3.5 0 7 M13.7 2.7q6.3 6.3 0 12.6"/></g></svg>';
       v.autoplay=v.loop=v.muted=v.defaultMuted=v.playsInline=true;
-      const silent=format?.silent||src.startsWith('assets/loops/');
+      const silent=!p.video||meta?.hasAudio===false||format?.silent||src.startsWith('assets/loops/');
       const syncSound=()=>{
         sound.hidden=!!silent||v.controls||
           (v.readyState>=1&&v.audioTracks?.length===0)||(v.readyState>=2&&v.mozHasAudio===false);
@@ -932,6 +935,8 @@
         sound.title=audible?'Mute':'Unmute';
       };
       v.onvolumechange=v.onloadeddata=syncSound;
+      v.audioTracks?.addEventListener?.('addtrack',syncSound);
+      v.audioTracks?.addEventListener?.('removetrack',syncSound);
       syncSound();
       v.onloadedmetadata=v.onresize=()=>{
         if(!stage.contains(film)||closing)return;

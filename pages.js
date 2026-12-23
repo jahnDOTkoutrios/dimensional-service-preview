@@ -299,7 +299,7 @@
         }
         if (!clip.src) clip.src = clip.dataset.src;
         if (clip.dataset.manual || reduced.matches || navigator.connection?.saveData) {
-          if (!navigator.connection?.saveData) clip.preload = 'metadata';
+          if (!clip.poster && !navigator.connection?.saveData) clip.preload = 'metadata';
           clip.controls = true;
           continue;
         }
@@ -324,7 +324,9 @@
         }
       };
       clip.onclick = () => {
-        if (clip.controls) return;
+        if (clip.controls || clip.dataset.silent ||
+            (clip.readyState >= 1 && clip.audioTracks?.length === 0) ||
+            (clip.readyState >= 2 && clip.mozHasAudio === false)) return;
         for (const other of clips) if (other !== clip) other.muted = true;
         clip.muted = !clip.muted;
         if (clip.paused) clip.play().catch(() => { clip.controls = true; });
@@ -351,12 +353,20 @@
     const strip = add(section, 'div', 'ds-strip' + (pair ? ' ds-pair' : ''));
     if (data.image) picture(strip, data.image, data.title);
     if (data.video) {
+      const meta = data.videoMeta?.src === data.video ? data.videoMeta : null;
+      const poster = data.videoPoster || data.poster || meta?.poster;
+      const ratio = meta?.width > 0 && meta.height > 0 ? meta.width + ' / ' + meta.height : '16 / 9';
       const clip = add(strip, 'video');
-      clip.playsInline = clip.muted = clip.loop = true;
+      clip.playsInline = clip.muted = clip.defaultMuted = clip.loop = true;
       clip.preload = 'none';
+      if (poster) clip.poster = poster;
+      if (meta?.hasAudio === false) {
+        clip.dataset.silent = 'true';
+        clip.style.cursor = 'auto';
+      }
       clip.tabIndex = 0;
       clip.setAttribute('aria-label', data.title || 'Video');
-      clip.style.aspectRatio = 'auto ' + (data.ratio || '16 / 9');
+      clip.style.aspectRatio = 'auto ' + (data.ratio || ratio);
       clip.dataset.src = data.video;
     }
   }
