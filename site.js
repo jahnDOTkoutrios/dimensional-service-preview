@@ -78,8 +78,8 @@
   }
   $('.burger').onclick = () => menu(!document.body.classList.contains('menu'));
   mobile.addEventListener('change', () => menu(false));
-  function highlightPage(){
-    const section=info==='digital'?'services':info||'projects';
+  function highlightPage(page=info){
+    const section=page==='digital'?'services':page||'projects';
     for(const link of document.querySelectorAll('#nav [data-section]')){
       if(link.dataset.section===section)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
@@ -1002,7 +1002,7 @@
   // Keep the collection and visited sections alive. Returning to Projects
   // reuses its images, filters and keyboard target, without another fetch.
   const sections=new Map(), positions=new Map();
-  let transition, currentStep=history.state?.step||0;
+  let transition, arrival, currentStep=history.state?.step||0;
   function visit(url,extra={}){
     positions.set(currentStep,scrollY);
     history.replaceState({...history.state,step:currentStep,y:scrollY},'');
@@ -1043,30 +1043,29 @@
       const project=library.find(p=>p.id===query.get('project'));
       if(project)openDetail(project);
     };
-    // Invalidate pending snapshot callbacks even when the latest navigation
-    // uses the menu or reduced motion and won't start another transition.
-    const previous=transition;
-    transition=null;
-    previous?.skipTransition();
-    const root=document.documentElement;
+    // A document snapshot can intercept the next click on the masthead.
+    // Keep it live and animate only the content below it.
     const fromMenu=mobile.matches&&document.body.classList.contains('menu');
-    if(reduce.matches||fromMenu||!document.startViewTransition){
-      root.classList.remove('returning');
+    const opacity=transition||arrival?getComputedStyle(mount).opacity:'1';
+    transition?.cancel();
+    arrival?.cancel();
+    transition=arrival=null;
+    highlightPage(next);
+    const enter=()=>{
+      transition=null;
       update();
-      // The full-screen menu already fades away over the destination.
-      if(!fromMenu)animate(mount,[{opacity:.4,translate:'0 '+(reverse?-10:10)+'px'},{opacity:1,translate:'none'}],240);
+      arrival=animate(mount,[{opacity:0,translate:'0 '+(reverse?-10:10)+'px'},{opacity:1,translate:'none'}],230);
+      arrival?.finished.then(()=>{arrival=null},()=>{});
+    };
+    // On phones the full-screen menu already fades over the destination.
+    if(fromMenu||detail.open||next===info||reduce.matches||!mount.animate){
+      update();
       return;
     }
-    root.classList.toggle('returning',reverse);
-    const activeTransition=document.startViewTransition(()=>{
-      if(transition===activeTransition)update();
-    });
-    transition=activeTransition;
-    activeTransition.finished.then(()=>{
-      if(transition!==activeTransition)return;
-      root.classList.remove('returning');
-      transition=null;
-    },()=>{if(transition===activeTransition)location.reload()});
+    mount.inert=true;
+    const exit=transition=animate(mount,[{opacity},{opacity:0}],90);
+    const finish=()=>{if(transition===exit)enter()};
+    exit.finished.then(finish,finish);
   }
   function routes(){
     history.scrollRestoration='manual';

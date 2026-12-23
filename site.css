@@ -402,15 +402,8 @@ dialog::backdrop{background:transparent}
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:leave .21s ease-out both}
   ::view-transition-new(root){animation:arrive .33s var(--settle) both}
-  :root{--enter-offset:16px;--leave-offset:-12px}
-  :root.returning{--enter-offset:-16px;--leave-offset:12px}
-  #mast{view-transition-name:mast}
-  ::view-transition{pointer-events:none}
-  ::view-transition-group(mast){z-index:1}
-  ::view-transition-old(mast){display:none}
-  ::view-transition-new(mast){animation:none;mix-blend-mode:normal}
-  @keyframes arrive{from{opacity:0;transform:translateY(var(--enter-offset))}}
-  @keyframes leave{to{opacity:0;transform:translateY(var(--leave-offset))}}
+  @keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+  @keyframes leave{to{opacity:0;transform:translateY(-12px)}}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
