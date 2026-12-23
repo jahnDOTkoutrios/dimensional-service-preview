@@ -1043,13 +1043,20 @@
       const project=library.find(p=>p.id===query.get('project'));
       if(project)openDetail(project);
     };
-    transition?.skipTransition();
-    if(reduce.matches||!document.startViewTransition){
+    // Invalidate pending snapshot callbacks even when the latest navigation
+    // uses the menu or reduced motion and won't start another transition.
+    const previous=transition;
+    transition=null;
+    previous?.skipTransition();
+    const root=document.documentElement;
+    const fromMenu=mobile.matches&&document.body.classList.contains('menu');
+    if(reduce.matches||fromMenu||!document.startViewTransition){
+      root.classList.remove('returning');
       update();
-      animate(mount,[{opacity:.4,translate:'0 '+(reverse?-10:10)+'px'},{opacity:1,translate:'none'}],240);
+      // The full-screen menu already fades away over the destination.
+      if(!fromMenu)animate(mount,[{opacity:.4,translate:'0 '+(reverse?-10:10)+'px'},{opacity:1,translate:'none'}],240);
       return;
     }
-    const root=document.documentElement;
     root.classList.toggle('returning',reverse);
     const activeTransition=document.startViewTransition(()=>{
       if(transition===activeTransition)update();
@@ -1059,7 +1066,7 @@
       if(transition!==activeTransition)return;
       root.classList.remove('returning');
       transition=null;
-    },()=>location.reload());
+    },()=>{if(transition===activeTransition)location.reload()});
   }
   function routes(){
     history.scrollRestoration='manual';
@@ -1077,8 +1084,8 @@
       }
       visit(a.href);
       const query=new URL(a.href).searchParams;
-      if(pageOf(query)===info){
-        menu(false);syncGrid(query);
+      if(pageOf(query)===info&&!transition){
+        menu(false);if(!info)syncGrid(query);
         window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
       }else changeSection(query,false,0);
     });

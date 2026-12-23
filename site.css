@@ -25,14 +25,15 @@ button,a{ -webkit-tap-highlight-color:transparent }
   #nav{
     --menu-pad:clamp(18px,8vw - 55px,32px);
     --menu-gap:clamp(10px,6vw - 45px,20px);
+    --wide:calc(8ch + 2 * var(--menu-pad) + 2px);
+    --narrow:calc(5ch + 2 * var(--menu-pad) + 2px);
     gap:var(--menu-gap)
   }
   #nav a{
-    --letters:8;
     display:flex;justify-content:center;flex:none;position:relative;
-    width:calc(var(--letters) * 1ch + 2 * var(--menu-pad) + 2px)
+    width:var(--wide)
   }
-  #nav a[data-section=about]{--letters:5}
+  #nav a[data-section=about]{width:var(--narrow)}
   #nav a::after{content:'';position:absolute;inset:0 calc(var(--menu-gap) / -2)}
   #nav a:hover{z-index:1}
   #nav a span{
@@ -41,7 +42,21 @@ button,a{ -webkit-tap-highlight-color:transparent }
     letter-spacing:0;translate:0 0;
     transition:letter-spacing .3s ease,padding-inline .3s ease,translate .3s ease,border-color .2s ease
   }
-  #nav a[aria-current] span{border-color:var(--ink)}
+  /* The brackets stay with the letters. Only the two connecting strokes
+     move between sections, so the outline never crosses the text. */
+  @supports selector(:has(*)){
+    #nav:has([aria-current])::before{
+      content:"";position:absolute;pointer-events:none;box-sizing:border-box;
+      top:0;bottom:0;border:1px solid var(--ink);border-inline-color:transparent;
+      border-radius:999px;left:var(--start,0px);width:var(--section-width,var(--wide));
+      transform:translateX(-50%);translate:var(--shift,0px) 0;
+      transition:left .3s ease,width .3s ease,translate .3s ease
+    }
+    #nav:has([data-section=projects][aria-current]){--start:calc(var(--wide) / 2)}
+    #nav:has([data-section=about][aria-current]){--start:50%;--section-width:var(--narrow)}
+    #nav:has([data-section=services][aria-current]){--start:calc(100% - var(--wide) / 2)}
+  }
+  @supports not selector(:has(*)){#nav a[aria-current] span{border-color:var(--ink)}}
 }
 .search-button{position:absolute;top:36px;right:var(--pad);width:51px;height:52px;background:center/contain no-repeat url(assets/search-1.svg)}
 .burger,#nav .mobile-atelier,#nav .mobile-search{display:none}
@@ -189,11 +204,11 @@ dialog::backdrop{background:transparent}
   .menu #nav{visibility:visible;opacity:1;pointer-events:auto;transition-delay:0s}
   #nav .mobile-search,#nav .mobile-atelier{display:block}
   #nav a{
-    display:block;flex:none;text-align:center;width:min(85vw,420px);padding:14px 0 17px;
+    display:block;flex:none;text-align:center;width:min(85vw,420px);padding:15px 0 18px;
     border:1px solid;border-block-color:transparent;border-radius:999px;
-    translate:0 8px;opacity:0;transition:translate .29s var(--settle),opacity .17s
+    translate:0 8px;opacity:0;transition:translate .29s var(--settle),opacity .17s,border-color .17s
   }
-  #nav a[aria-current]{border-color:var(--ink);padding-block:19px 22px}
+  #nav a[aria-current]{border-color:var(--ink)}
   #nav [data-section=services]{--delay:23ms}
   #nav [data-section=about]{order:2;--delay:46ms}
   #nav .mobile-search{order:3;--delay:69ms}#nav .mobile-atelier{order:4;--delay:92ms}
@@ -294,7 +309,8 @@ dialog::backdrop{background:transparent}
   @media (width > 900px) and (not (any-pointer:coarse)){
   .sound:not(:focus-visible){opacity:0;pointer-events:none}
   .film:not(.returning):has(.sound[aria-pressed=false]:not([hidden],:focus-visible)) video{
-    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='98' viewBox='0 0 96 98'%3E%3Cpath fill='white' fill-opacity='.2' d='M0 0h96v98H0z'/%3E%3Cpath d='M15 32v32h21l26 25V8L36 32z'/%3E%3Cpath d='M4 4l88 90M92 4L4 94' stroke='black'/%3E%3C/svg%3E") 48 49,pointer
+    /* A fine edge around the black artwork keeps it readable on dark frames. */
+    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='98' viewBox='0 0 96 98'%3E%3Cg fill='none' stroke='white' stroke-opacity='.75'%3E%3Cpath stroke-width='2.8' d='M4 4l88 90M92 4L4 94'/%3E%3Cpath stroke-width='1.8' d='M15 32v32h21l26 25V8L36 32z'/%3E%3C/g%3E%3Cpath d='M15 32v32h21l26 25V8L36 32z'/%3E%3Cpath d='M4 4l88 90M92 4L4 94' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") 48 49,pointer
   }
   }
   @media (width > 900px){
@@ -306,6 +322,9 @@ dialog::backdrop{background:transparent}
     }
     #nav:has(a[aria-current]:hover){--hover-pad:var(--menu-pad)}
     #nav:has(a[data-section=about]:hover){--push:calc(var(--hover-pad) - var(--menu-pad) + 2.5 * var(--tracking))}
+    #nav:has(a[aria-current]:hover)::before{width:calc(var(--section-width,var(--wide)) + 2 * var(--push))}
+    #nav:has(a[aria-current] ~ a:hover){--shift:calc(-1 * var(--push))}
+    #nav:has(a:hover ~ a[aria-current]){--shift:var(--push)}
     #nav a:hover span{letter-spacing:var(--tracking);padding-inline:var(--hover-pad)}
     #nav a:has(~ a:hover) span{translate:calc(-1 * var(--push)) 0}
     #nav a:hover ~ a span{translate:var(--push) 0}
@@ -386,6 +405,10 @@ dialog::backdrop{background:transparent}
   :root{--enter-offset:16px;--leave-offset:-12px}
   :root.returning{--enter-offset:-16px;--leave-offset:12px}
   #mast{view-transition-name:mast}
+  ::view-transition{pointer-events:none}
+  ::view-transition-group(mast){z-index:1}
+  ::view-transition-old(mast){display:none}
+  ::view-transition-new(mast){animation:none;mix-blend-mode:normal}
   @keyframes arrive{from{opacity:0;transform:translateY(var(--enter-offset))}}
   @keyframes leave{to{opacity:0;transform:translateY(var(--leave-offset))}}
 }
