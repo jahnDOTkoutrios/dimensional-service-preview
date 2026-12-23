@@ -3,28 +3,33 @@
 <head>
   <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
+  <script id="start-portfolio">
+    // Leave the server page readable if scripts are disabled or fail to arrive.
+    document.documentElement.classList.add('starting');
+    setTimeout(() => document.documentElement.classList.remove('starting'), 4500);
+  </script>
   <meta name="application-name" content="Dimensional Service™">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Dimensional Service™ by Atelier Lomann. Custom, Scenography, Fundus, Studio.">
   <title>DIMENSIONAL SERVICE™</title>
   <link rel="preload" href="assets/mono.woff" as="font" type="font/woff" crossorigin>
   <link rel="icon" href="assets/icon.svg">
-  <link rel="stylesheet" href="site.css?v=3cbb21d6303b">
-  <link rel="stylesheet" href="pages.css?v=43f549296c28">
+  <link rel="stylesheet" href="site.css?v=e05b57c18d80">
+  <link rel="stylesheet" href="pages.css?v=ed8c4d41a879">
   <script defer src="admin/demo.js?v=4c52303b62c3"></script>
   <script defer src="assets/posters.js?v=19df1a42fa13"></script>
   <script defer src="pages.js?v=a86b4567e12d"></script>
   <script defer src="metadata.js?v=3e366bc5491e"></script>
-  <script defer src="site.js?v=a763dad92d36"></script>
+  <script defer src="site.js?v=f81e029d56b6"></script>
 </head>
 <body>
   <header id="mast">
     <a class="logo" href="./">DIMENSIONAL<br>SERVICE™</a>
     <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"></button>
     <nav id="nav">
-      <a href="./" data-section="projects"><span>PROJECTS</span></a>
-      <a href="?page=about" data-section="about"><span>ABOUT</span></a>
-      <a href="?page=services" data-section="services"><span>SERVICES</span></a>
+      <a href="./" data-section="projects">PROJECTS</a>
+      <a href="?page=about" data-section="about">ABOUT</a>
+      <a href="?page=services" data-section="services">SERVICES</a>
       <a class="mobile-search" href="#search">SEARCH</a>
       <a class="mobile-atelier" href="https://atelier-lomann.ch/lomann">¬ LOMANN</a>
     </nav>

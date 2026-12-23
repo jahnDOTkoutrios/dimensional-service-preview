@@ -225,7 +225,6 @@
 }
 @media (max-width: 900px) {
   body:has(.ds-about,.ds-services) #mast {height: 0}
-  body:has(.ds-about,.ds-services) .logo {display: none}
   .ds-info {
     --gutter: 4vw;
     width: 90vw;

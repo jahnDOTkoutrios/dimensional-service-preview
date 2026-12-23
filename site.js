@@ -3,6 +3,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const mount = $('#site'), search = $('#search'), detail = $('#detail');
   const params = new URLSearchParams(location.search);
+  history.scrollRestoration='manual';
   const mobile = matchMedia('(max-width:900px)');
   const reduce = matchMedia('(prefers-reduced-motion:reduce)');
   const views = ['large','small','index','videos'];
@@ -32,7 +33,7 @@
     large: '(width < 620px) 90vw, (max-width:900px) 44vw, (max-width:1200px) 46.56vw, 23.28vw',
     small: '(width < 620px) 20.14vw, (max-width:900px) 13.5vw, (max-width:1200px) 17.66vw, 10.32vw',
     videos: '(width < 620px) 90vw, (max-width:900px) 44vw, 47.52vw',
-    search: '(max-width:900px) 43vw, (max-width:1200px) 46vw, 23vw',
+    search: '(width < 620px) 44vw, (max-width:900px) 29vw, (max-width:1200px) 31vw, 23vw',
     index: 'min(320px,37vw)'
   };
   const ease='cubic-bezier(.2,.78,.2,1)';
@@ -124,13 +125,21 @@
     link.href=url.href;
   }
 
+  // An observer can run after the browser has painted the first frame.
+  // Give the initial reveal, a view change or the scroll observer sole ownership.
+  function revealTile(el){
+    if(!el.classList.contains('awaiting'))return;
+    arrivals.unobserve(el);
+    el.classList.remove('awaiting');
+  }
+
   // Use the real grid positions so filtering, phone layouts and unequal
   // captions keep the same left-to-right rhythm as the original portfolio.
   const arrivals='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
     const rows=new Map();
     for(const {target,isIntersecting,boundingClientRect:box} of entries){
-      if(!isIntersecting)continue;
-      arrivals.unobserve(target);
+      if(!isIntersecting||!target.classList.contains('awaiting'))continue;
+      revealTile(target);
       if(reduce.matches||!target.animate||!target.isConnected||target.shift||box.top<0)continue;
       const row=Math.round(box.top),column=rows.get(row)||0;
       rows.set(row,column+1);
@@ -310,7 +319,15 @@
     const count=innerWidth<620?(variant==='small'?8:isVideo||variant==='search'?2:1):
       innerWidth<=1200?(variant==='small'?12:2):(variant==='small'?16:isVideo?2:4);
     const poster=image(tile,smallImage(p,isVideo),p.title,index>=count,variant);
-    if(variant!=='search')arrivals?.observe(wrap);
+    if(variant!=='search'&&arrivals&&!reduce.matches){
+      wrap.classList.add('awaiting');
+      arrivals.observe(wrap);
+    }
+    // A slow network should not make a late poster pop over its placeholder.
+    if(poster&&!poster.complete&&!reduce.matches)poster.addEventListener('load',()=>{
+      if(wrap.isConnected&&!wrap.classList.contains('awaiting')&&!poster.hidden)
+        animate(poster,[{opacity:0},{opacity:1}],190);
+    },{once:true});
     animateOnHover(link,tile,p);
     if (isVideo) {
       const year = p.videoYear || p.year;
@@ -376,6 +393,7 @@
       }
     }
     for(const [el,frames,ms] of moves){
+      revealTile(el);
       el.shift=animate(el,frames,ms);
     }
   }
@@ -609,6 +627,8 @@
       if(name===mode)view.setAttribute('aria-current','page');
       else view.removeAttribute('aria-current');
     });
+    // The logo always goes home. Projects returns to the current view and filters.
+    $('#nav [data-section=projects]').href=$('.views [aria-current]').href;
   }
   function renderCollection(){
     grid.className=mode==='index'?'directory':'grid';
@@ -633,6 +653,7 @@
         start.clipPath=dir>0?'inset(0 0 16% 0)':'inset(16% 0 0 0)';
         end.clipPath='inset(0 0 0 0)';
       }
+      revealTile(el);
       el.arrival?.cancel();
       el.shift=animate(el,[start,end],index?250:345,delay);
     }
@@ -677,25 +698,37 @@
     const box=$('input',search),results=$('.results',search);
     const clear=$('.clear-search',search),empty=$('.search-empty',search);
     const tags=$('.search-tags',search),status=$('[role=status]',search);
+    const expand=add(empty,'button','expand-search');
+    expand.hidden=true;
     const normalize=s=>String(s||'').toLowerCase().normalize('NFKD')
       .replace(/\p{M}/gu,'').replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
     const index=library.map(p=>{
       const title=normalize(p.title),company=normalize(client(p));
-      const credits=[...p.credits,...(p.videoCredits||[])].map(c=>({...c,key:normalize(c.value)}));
+      const credits=[...p.credits,...(p.videoCredits||[])].map(c=>({...c,key:normalize(c.value),role:normalize(c.label)}));
       const text=[title,company,normalize([p.videoTitle,p.year,p.videoYear,...p.tags].join(' ')),
         ...credits.map(c=>c.key)].join(' ');
       return {p,title,company,credits,text};
     });
     const links=new Map();
-    let selectedTags=[],leaving=false;
+    let selectedTags=[],leaving=false,opener;
+    // The phone keyboard can cover half the layout viewport while 100dvh stays unchanged.
+    const viewport=window.visualViewport;
+    function fitKeyboard(){
+      if(!viewport||viewport.scale!==1||!search.open)return;
+      search.style.setProperty('--search-height',viewport.height+'px');
+      search.style.setProperty('--search-top',viewport.offsetTop+'px');
+    }
     function discard(p,link){
+      link.parentElement.arrival?.cancel();
+      link.parentElement.shift?.cancel();
       forget(link);
       link.parentElement.remove();
       links.delete(p);
     }
     const run=()=>{
       const query=normalize(box.value),words=query?query.split(' '):[];
-      const matches=index.filter(({p,text})=>matchesServices(p,selectedTags)&&words.every(word=>text.includes(word)));
+      const found=index.filter(({text,credits})=>words.every(word=>text.includes(word)||credits.some(c=>c.role===word)));
+      const matches=found.filter(({p})=>matchesServices(p,selectedTags));
       // Keep editorial order within each group, with exact names ahead of mentions.
       const rank=({title,company})=>title===query?0:company===query?1:
         title.startsWith(query)?2:company.startsWith(query)?3:
@@ -706,6 +739,12 @@
       const count=matches.length;
       status.textContent=String(count);
       add(status,'span','',count===1?' PROJECT':' PROJECTS');
+      // Keep the query intact when a service filter is the only reason for an empty view.
+      expand.hidden=!!count||!found.length||!query;
+      if(!expand.hidden)expand.textContent='CLEAR FILTERS ('+found.length+')';
+      $('p',empty).textContent=expand.hidden?'NO PROJECTS FOUND':'NO MATCHING PROJECTS IN THIS SELECTION';
+      const entering=!links.size||results.scrollTop>0;
+      const old=entering?null:capture(results.children);
       empty.hidden=!!count;
       results.hidden=!count;
       results.scrollTop=0;
@@ -718,16 +757,26 @@
           links.set(p,link);
           const img=$('.visual img',link);
           if(img)img.alt='';
-          add(link,'span','result-title',p.title);
+          const line=add(link,'span','result-line');
+          add(line,'span','result-title',p.title);
+          if(p.year||p.videoYear)add(line,'span','result-year',p.year||p.videoYear);
           add(link,'span','result-credit');
-          if(i<8)animate(link,[{opacity:0,translate:'0 8px'},{opacity:1,translate:'none'}],205,i*12);
         }
         const row=link.parentElement;
+        row.arrival?.cancel();
+        row.arrival=null;
         if(row!==results.children[i])results.insertBefore(row,results.children[i]);
-        const credit=credits.find(c=>words.some(w=>!title.includes(w)&&!company.includes(w)&&c.key.includes(w)));
-        const caption=credit?credit.value:company!==title?client(p):'';
-        $('.result-credit',link).textContent=[caption,p.year||p.videoYear].filter(Boolean).join(' · ');
+        const credit=credits.find(c=>words.some(w=>!title.includes(w)&&!company.includes(w)&&c.key.includes(w)))||
+          credits.find(c=>words.includes(c.role));
+        const caption=credit?[credit.label,credit.value].filter(Boolean).join(' · '):company!==title?client(p):'';
+        const label=$('.result-credit',link);
+        if(label.textContent!==caption)label.textContent=caption;
+        if(entering){
+          row.shift?.cancel();
+          if(i<8)row.arrival=animate(row,[{opacity:0,translate:'0 22px'},{opacity:1,translate:'none'}],345,40+i*31);
+        }
       });
+      if(old)settle(results.children,old);
     };
     function reset(){
       selectedTags=[];box.value='';
@@ -737,24 +786,35 @@
     for(const label of site.tags)
       filterButton(tags,label,()=>{selectedTags=toggled(selectedTags,label);run()});
     clear.onclick=$('button',empty).onclick=reset;
+    expand.onclick=()=>{
+      selectedTags=[];
+      box.focus({preventScroll:true});
+      run();
+    };
     const close=()=>{
       if(leaving||!search.open)return;
       leaving=true;
-      const fade=animate(search,[{opacity:1},{opacity:0}],150);
+      const fade=animate(search,[{opacity:getComputedStyle(search).opacity},{opacity:0}],170);
+      animate(results,[{translate:'none'},{translate:'0 12px'}],180);
       if(fade)fade.finished.then(()=>{if(leaving)search.close()},()=>{});
       else search.close();
     };
-    const show=()=>{
+    const show=trigger=>{
       if(search.open||detail.open)return;
+      opener=trigger?.classList.contains('mobile-search')?$('.burger'):trigger;
       dismissIndex?.();
       menu(false);
       leaving=false;
       selectedTags=info?[]:[...activeTags];
       search.showModal();syncPreviews();
       box.focus({preventScroll:true});
+      fitKeyboard();
+      viewport?.addEventListener('resize',fitKeyboard);
+      viewport?.addEventListener('scroll',fitKeyboard);
       run();
       animate(search,[{opacity:0},{opacity:1}],180);
-      animate($('form',search),[{translate:'0 -10px'},{translate:'none'}],245);
+      animate($('form',search),[{translate:'0 -10px'},{translate:'none'}],270);
+      animate($('.search-tools',search),[{opacity:0,translate:'0 8px'},{opacity:1,translate:'none'}],265,35);
     };
     box.oninput=run;
     $('form',search).onsubmit=e=>{
@@ -788,12 +848,16 @@
     });
     for(const a of document.querySelectorAll('a[href="#search"]'))a.onclick=e=>{
       if(!plainClick(e))return;
-      e.preventDefault();show();
+      e.preventDefault();show(a);
     };
     $('.close',search).onclick=close;
     search.oncancel=e=>{e.preventDefault();close()};
     search.onclose=()=>{
       if(search.open)return;
+      viewport?.removeEventListener('resize',fitKeyboard);
+      viewport?.removeEventListener('scroll',fitKeyboard);
+      if(leaving&&opener?.isConnected)opener.focus({preventScroll:true});
+      opener=null;
       leaving=false;box.value='';selectedTags=[];
       for(const [p,link] of links)discard(p,link);
       if(location.hash==='#search')history.replaceState(history.state,'',location.pathname+location.search);
@@ -846,14 +910,14 @@
   }
   function filmCover(film,p){
     const tile=origin && $('.visual',origin);
-    const frame=tile && ($('.motion.play',tile)||$('img',tile));
-    if(frame?.tagName==='VIDEO'&&frame.videoWidth&&frame.videoHeight){
+    const frame=tile && ($('.motion.play',tile)||$('video:not(.motion)',tile)||$('img',tile));
+    if(frame?.tagName==='VIDEO'&&frame.readyState>=2&&frame.videoWidth&&frame.videoHeight){
       const canvas=add(film,'canvas','film-cover');
       canvas.width=frame.videoWidth;canvas.height=frame.videoHeight;
       try{canvas.getContext('2d').drawImage(frame,0,0);return canvas}
       catch{canvas.remove()}
     }
-    const poster=(frame?.tagName==='IMG'&&(frame.currentSrc||frame.src))||p.image||p.videoPoster;
+    const poster=(frame?.tagName==='IMG'&&(frame.currentSrc||frame.src))||smallImage(p,mode==='videos');
     const cover=image(film,poster,'',false);
     if(cover)cover.className='film-cover';
     return cover;
@@ -891,6 +955,31 @@
       $('.film-cover',v.parentElement)?.remove();
     });
   }
+  // Native cursors are painted outside the page, so a cursor URL cannot
+  // multiply against the film. Keep the artwork in its own video layer.
+  function muteCursor(film,v,sound){
+    const mark=add(film,'span','mute-cursor');
+    mark.setAttribute('aria-hidden','true');
+    mark.innerHTML='<svg viewBox="0 0 96 98"><path fill="currentColor" d="M15 32v32h21l26 25V8L36 32z"/><path fill="none" d="M4 4l88 90M92 4L4 94" stroke="currentColor" stroke-width="1.3"/></svg>';
+    v.onpointerenter=v.onpointermove=e=>{
+      if(e.pointerType!=='mouse'||controls.matches||reduce.matches||sound.hidden||closing)return;
+      mark.style.translate=e.offsetX+'px '+e.offsetY+'px';
+      film.classList.add('tracking');
+    };
+    v.onpointercancel=v.onpointerleave=()=>film.classList.remove('tracking');
+  }
+  function filmNotes(p){
+    // The original Videos listing has its own titles, years and a few
+    // production credits. Preserve the edition that opened this player.
+    const videos=mode==='videos'&&!origin?.closest('#search');
+    const title=(videos&&p.videoTitle)||p.title;
+    const year=(videos&&p.videoYear)||p.year;
+    const rows=(videos&&p.videoCredits?.length?p.videoCredits:p.credits)||[];
+    const notes=add(stage,'div','film-notes');
+    add(notes,'h1','project-title',title+(year?' ('+year+')':''));
+    if(rows.length)credits(notes,rows);
+    return notes;
+  }
   function openDetail(p,link) {
     generation++;closing=false;
     origin=link || [...document.querySelectorAll('.card')].find(el=>el.dataset.id===p.id);
@@ -899,12 +988,13 @@
     dismissIndex?.();
     $('video',stage)?.pause();
     stage.replaceChildren();
+    stage.scrollTop=0;
+    stage.style.removeProperty('--native-ratio');
     detail.setAttribute('aria-label',p.title);
     document.title='DIMENSIONAL SERVICE™ · '+p.title;
     window.updateMetadata?.(site);
     if(!detail.open)detail.showModal();
     stage.focus({preventScroll:true});
-    ($('.project-title',detail)||add(detail,'h1','visually-hidden project-title')).textContent=p.title;
     const src=p.video||p.animation||p.image,embed=embedURL(src);
     if(embed) {
       const frame=add(stage,'iframe');
@@ -918,7 +1008,11 @@
       const meta=p.video&&p.videoMeta?.src===p.video?p.videoMeta:null;
       const measured=meta?.width>0&&meta.height>0?meta.width/meta.height:0;
       let ratio=format?.ratio||(Number.isFinite(measured)&&measured>0?measured:16/9);
-      film.style.setProperty('--native-ratio',ratio);
+      const setRatio=value=>{
+        film.style.setProperty('--native-ratio',value);
+        stage.style.setProperty('--native-ratio',value);
+      };
+      setRatio(ratio);
       const v=add(film,'video');
       filmCover(film,p);
       v.setAttribute('aria-label',p.title);
@@ -927,6 +1021,7 @@
       sound.innerHTML='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 6v6h4l5 5V1L4 6H0Z"/><g stroke="currentColor" stroke-width="2" fill="none"><path class="off" d="M17.3 5.7l-6.6 6.6 M10.7 5.7l6.6 6.6"/><path class="on" d="M11 5.5q3.5 3.5 0 7 M13.7 2.7q6.3 6.3 0 12.6"/></g></svg>';
       v.autoplay=v.loop=v.muted=v.defaultMuted=v.playsInline=true;
       const silent=!p.video||meta?.hasAudio===false||format?.silent||src.startsWith('assets/loops/');
+      if(!silent)muteCursor(film,v,sound);
       const syncSound=()=>{
         sound.hidden=!!silent||v.controls||
           (v.readyState>=1&&v.audioTracks?.length===0)||(v.readyState>=2&&v.mozHasAudio===false);
@@ -945,7 +1040,7 @@
         const next=v.videoWidth/v.videoHeight;
         if(next===ratio)return;
         const from=film.getBoundingClientRect();
-        film.style.setProperty('--native-ratio',ratio=next);
+        setRatio(ratio=next);
         fly(false,from);
       };
       v.onplaying=()=>{
@@ -961,15 +1056,22 @@
       };
       v.onerror=()=>{
         if(!stage.contains(film)||closing)return;
-        film.remove();if(p.image) image(stage,p.image,p.title,false);
-        add(stage,'div','unavailable','Video unavailable');
+        const fallback=image(stage,smallImage(p,mode==='videos'),p.title,false);
+        const notice=add(stage,'div','unavailable','Video unavailable');
+        film.replaceWith(fallback||notice);
       };
       v.src=src;playFilm(v);
     } else add(stage,'div','unavailable',p.title);
+    const notes=src&&!photoFile(src)?filmNotes(p):null;
+    if(!notes)add(stage,'h1','visually-hidden project-title',p.title);
     syncPreviews();
-    const flight=fly();
-    animate(stage,[{backgroundColor:'rgba(255,255,255,0)'},{backgroundColor:'white'}],flight?330:170);
+    const initial=document.documentElement.classList.contains('starting');
+    const flight=!initial&&fly();
+    if(!initial)animate(stage,[{backgroundColor:'rgba(255,255,255,0)'},{backgroundColor:'white'}],flight?330:170);
     if(!flight)animate(stage.firstElementChild,[{opacity:0},{opacity:1}],210);
+    if(notes)Array.from(notes.children).forEach((line,i)=>{
+      animate(line,[{translate:'0 9px',opacity:0},{translate:'0 0',opacity:1}],260,(flight?210:60)+i*40);
+    });
     animate($('.back'),[{translate:'10px 0',opacity:0},{translate:'0 0',opacity:1}],230,flight?95:0);
   }
   function closeDetail(){
@@ -984,29 +1086,45 @@
       if(origin?.isConnected&&$('.visual',origin)?.matches(':hover')&&!touch.matches)origin.startMotion?.(0);
     };
     $('video',stage)?.pause();
+    if(reduce.matches)return finish();
+    // Reverse from the visible state, even on immediate Back. Hold shorter
+    // fades until the thumbnail lands so the arrow and credits never blink.
+    const leave=(node,to,ms)=>{
+      const style=getComputedStyle(node);
+      const from=Object.fromEntries(Object.keys(to).map(prop=>[prop,style[prop]]));
+      node.getAnimations?.().forEach(a=>a.cancel());
+      const out=animate(node,[from,to],ms);
+      out?.effect?.updateTiming({fill:'both'});
+      return out;
+    };
     const film=$('.film',stage);
     film?.classList.add('returning');
+    const notes=$('.film-notes',stage);
+    if(notes)for(const line of notes.children)leave(line,{opacity:0,translate:'0 6px'},120);
     // Returning to the still should end on exactly the thumbnail under it.
     const cover=$('.film-cover',stage),still=origin && $('.visual img',origin);
-    if(film&&cover&&still){
+    if(film&&cover&&still&&!still.hidden){
       if(cover.tagName==='CANVAS'&&still.src){
         const end=image(film,still.currentSrc||still.src,'',false);
-        end.className='film-cover';cover.remove();
+        end.className='film-cover';
+        // The canvas holds the playing tile. Dissolve into the still without
+        // exposing a newly inserted cover at full opacity for a frame.
+        animate(end,[{opacity:0},{opacity:1}],200,65);
       }else cover.src=still.currentSrc||still.src;
     }
     const media=stage.firstElementChild;
     const flight=fly(true);
-    const fade=animate(stage,[{backgroundColor:'white'},{backgroundColor:'rgba(255,255,255,0)'}],flight?325:140);
-    if(fade)fade.effect?.updateTiming({fill:'both'});
-    if(!flight)animate(media,[{opacity:1},{opacity:0}],150);
+    const fade=leave(stage,{backgroundColor:'rgba(255,255,255,0)'},flight?325:150);
+    if(!flight)leave(media,{opacity:0},150);
     const done=flight||fade;
-    animate($('.back'),[{opacity:1},{opacity:0}],125);
+    leave($('.back'),{opacity:0},125);
     if(done)done.finished.then(finish,finish);
     else finish();
   }
   // Keep the collection and visited sections alive. Returning to Projects
   // reuses its images, filters and keyboard target, without another fetch.
   const sections=new Map(), positions=new Map();
+  let projectsY=0;
   let transition, arrival, currentStep=history.state?.step||0;
   function visit(url,extra={}){
     positions.set(currentStep,scrollY);
@@ -1028,6 +1146,7 @@
   }
   function changeSection(query,reverse,top){
     const next=pageOf(query);
+    if(!info&&next)projectsY=scrollY;
     const update=()=>{
       menu(false);
       if(detail.open){
@@ -1073,7 +1192,6 @@
     exit.finished.then(finish,finish);
   }
   function routes(){
-    history.scrollRestoration='manual';
     for(const event of ['scroll','resize','blur','ds:navigate'])
       window.addEventListener(event,()=>dismissIndex?.(),{passive:true});
     document.addEventListener('click',e=>{
@@ -1091,7 +1209,7 @@
       if(pageOf(query)===info&&!transition){
         menu(false);if(!info)syncGrid(query);
         window.scrollTo({top:0,behavior:reduce.matches?'instant':'smooth'});
-      }else changeSection(query,false,0);
+      }else changeSection(query,false,a.dataset.section==='projects'?projectsY:0);
     });
     window.addEventListener('popstate',e=>{
       positions.set(currentStep,scrollY);
@@ -1142,13 +1260,51 @@
     if(preview) {
       const draft=await window.DimensionalPreview?.load();
       if(draft) return draft;
+    }else{
+      const snapshot=$('#portfolio-data');
+      if(snapshot)return JSON.parse(snapshot.textContent);
     }
     const res=await fetch(preview?'content/site.json':'content/index.php', {cache:'no-store'});
     if(!res.ok) throw Error('Cannot read portfolio');
     return res.json();
   }
+  function introduce(){
+    const restoring=history.state?.y>0;
+    // Read the final layout before revealing anything. Only the visible rows
+    // take part, so a long portfolio never delays the first screen.
+    const stagger=document.documentElement.classList.contains('starting')&&
+      !reduce.matches&&mount.animate&&!restoring&&!detail.open;
+    const elements=mount.querySelectorAll('.ds-info > *, .work, .index-row, .no-films');
+    const visible=new Map();
+    for(const el of elements){
+      const box=el.getBoundingClientRect();
+      if(!box.height||box.bottom<=0)continue;
+      if(box.top>=innerHeight)break;
+      visible.set(el,box);
+    }
+    for(const el of visible.keys())revealTile(el);
+    if(!stagger)return;
+    animate($('#mast'),[{opacity:0},{opacity:1}],285);
+    const fade=(el,dy,ms,delay)=>animate(el,
+      [{opacity:0,translate:'0 '+dy+'px'},{opacity:1,translate:'0 0'}],ms,delay);
+    // Keep the four dots together. Don't put the header, toolbar or tiles
+    // inside a moving wrapper that could shift their hit targets.
+    animate($('.dots'),[{opacity:0},{opacity:1}],290,40);
+    fade($('.byline'),12,370,75);
+    fade($('.toolbar'),14,380,110);
+    const index=mode==='index'&&!info, compact=mode==='small'&&!info;
+    const step=index?17:compact?32:78;
+    let n=0;
+    for(const [el,box] of visible){
+      const dy=Math.min(index?9:info?22:compact?24:52,box.height*.22);
+      el.arrival=fade(el,dy,index?315:505,(info?55:150)+Math.min(n++*step,340));
+    }
+  }
   async function boot() {
-    site=await load();
+    // Start fetching the gallery and the typeface together. Bound the font
+    // wait so a slow connection can still show usable content.
+    const font=document.fonts?.load('300 16px Lomann').catch(()=>{});
+    [site]=await Promise.all([load(),font&&Promise.race([font,new Promise(done=>setTimeout(done,180))])]);
     library=site.projects.filter(p=>p.inGrid!==false||p.inVideos);
     works=library.filter(p=>p.inGrid!==false);
     // Give repeat film listings stable identities so filters can move playing cards in place.
@@ -1166,12 +1322,14 @@
     }
     find();sync();routes();
     if(history.state?.y)window.scrollTo({top:history.state.y,behavior:'instant'});
+    introduce();
   }
-  if($('.server-content')&&!$('#seo-routes'))return;
+  const ready=()=>document.documentElement.classList.remove('starting');
+  if($('.server-content')&&!$('#seo-routes'))return ready();
   boot().catch(e=>{
     console.error(e);
     if($('.server-content',mount))return;
     add(mount,'p','problem','Could not load the portfolio. ');
     add($('.problem'),'a','','Try again').href=location.href;
-  });
+  }).finally(ready);
 })();
