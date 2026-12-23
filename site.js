@@ -951,7 +951,7 @@
     v.play().catch(err=>{
       if(!stage.contains(v)||closing||err?.name==='AbortError')return;
       v.controls=true;
-      $('.sound',v.parentElement).hidden=true;
+      $('.sound',stage).hidden=true;
       $('.film-cover',v.parentElement)?.remove();
     });
   }
@@ -978,6 +978,9 @@
     const notes=add(stage,'div','film-notes');
     add(notes,'h1','project-title',title+(year?' ('+year+')':''));
     if(rows.length)credits(notes,rows);
+    // The small button needs a stable contrast even on a black video frame.
+    const sound=$('.sound',stage);
+    if(sound)notes.append(sound);
     return notes;
   }
   function openDetail(p,link) {
@@ -1056,6 +1059,7 @@
       };
       v.onerror=()=>{
         if(!stage.contains(film)||closing)return;
+        sound.remove();
         const fallback=image(stage,smallImage(p,mode==='videos'),p.title,false);
         const notice=add(stage,'div','unavailable','Video unavailable');
         film.replaceWith(fallback||notice);
